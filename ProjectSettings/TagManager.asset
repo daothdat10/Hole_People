@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags:
+  - FxTemporaire
+  - Coil
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - UserControl
+  - StickMan
+  - DoorIn
+  - Coin
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: UserControl
+    uniqueID: 720525541
+    locked: 0
+  - name: Collection
+    uniqueID: 505244961
+    locked: 0
+  - name: DrawTexture
+    uniqueID: 1694981801
+    locked: 0
+  - name: UI
+    uniqueID: 2232698655
+    locked: 0

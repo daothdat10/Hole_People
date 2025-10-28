@@ -1,0 +1,1252 @@
+﻿{
+    "Localize": [
+        {
+            "English": "Arrange the cake",
+            "KR": "케이크를 정리하세요",
+            "JP": "ケーキを整列する",
+            "VN": "Sắp xếp bánh."
+        },
+        {
+            "English": "Help bees get pollen",
+            "KR": "벌들이 꽃가루를 얻도록 도와주세요",
+            "JP": "ミツバチが花粉を集めるのを手伝う",
+            "VN": "Giúp ong thu thập phấn hoa."
+        },
+        {
+            "English": "Bring the bees back to the hive",
+            "KR": "벌들을 벌집으로 데려오세요",
+            "JP": "ミツバチを巣に戻す",
+            "VN": "Đưa ong trở lại tổ."
+        },
+        {
+            "English": "Use a syringe to suck honey into the jar",
+            "KR": "주사기를 사용하여 병에 꿀을 빨아들이세요",
+            "JP": "シリンジを使って蜂蜜を瓶に吸い込む",
+            "VN": "Dùng ống tiêm để hút mật ong vào lọ."
+        },
+        {
+            "English": "1. Tap the basket to take out clothes",
+            "KR": "1. 바구니를 눌러 옷을 꺼내세요",
+            "JP": "1. カゴをタップして服を取り出す",
+            "VN": "1. Chạm vào giỏ để lấy quần áo ra."
+        },
+        {
+            "English": "2. Drag objects to right places",
+            "KR": "2. 물건을 올바른 위치로 끌어다 놓으세요",
+            "JP": "2. オブジェクトを正しい場所にドラッグする",
+            "VN": "2. Kéo các đồ vật vào đúng vị trí."
+        },
+        {
+            "English": "Opent the door and pull out the mat",
+            "KR": "문을 열고 매트를 꺼내세요",
+            "JP": "ドアを開けてマットを引き出す",
+            "VN": "Mở cửa và kéo tấm thảm ra."
+        },
+        {
+            "English": "1. Arrange in the correct position.",
+            "KR": "1. 올바른 위치에 정렬하다.",
+            "JP": "1. 正しい位置に並べる。",
+            "VN": " 1. Sắp xếp đúng vị trí"
+        },
+        {
+            "English": "2. Move the pizza, turn on the switch.",
+            "KR": "2. 피자를 이동시키고 스위치를 켜다.",
+            "JP": "2. ピザを移動し、スイッチを入れる。",
+            "VN": "2. Di chuyển pizza, bật công tắc"
+        },
+        {
+            "English": "3. Touch the tablecloth, use a knife to cut the pizza.",
+            "KR": "3. 테이블보에 닿고 칼로 피자를 자르다.",
+            "JP": "3. テーブルクロスに触れ、ナイフでピザを切る。",
+            "VN": "3. Chạm vào khăn trải bàn, sử dụng dao để cắt bánh"
+        },
+        {
+            "English": "Lay out the carpet then clean it in the order below.",
+            "KR": "카펫을 깔고 아래 순서대로 청소하세요.",
+            "JP": "カーペットを敷いてから、以下の順序で掃除する",
+            "VN": "Trải thảm ra rồi làm sạch theo thứ tự dưới đây."
+        },
+        {
+            "English": "Scrubbing machine",
+            "KR": "스크럽 기계",
+            "JP": "床磨き機",
+            "VN": "Máy chà."
+        },
+        {
+            "English": "Washing powder",
+            "KR": "세탁 가루",
+            "JP": "洗剤",
+            "VN": "Bột giặt."
+        },
+        {
+            "English": "Spray",
+            "KR": "스프레이",
+            "JP": "スプレー",
+            "VN": "Bình xịt."
+        },
+        {
+            "English": "Scrubbing machine",
+            "KR": "洗浄機",
+            "JP": "청소 기계",
+            "VN": "Máy chà sàn"
+        },
+        {
+            "English": "Boil water",
+            "KR": "물을 끓이세요",
+            "JP": "お湯を沸かす",
+            "VN": "Đun nước."
+        },
+        {
+            "English": "Decorate and boil the noodle",
+            "KR": "면을 장식하고 끓이세요",
+            "JP": "飾り付けして麺を茹でる",
+            "VN": "Trang trí và nấu mì."
+        },
+        {
+            "English": "Pan-fry beef",
+            "KR": "소고기를 팬에 볶으세요",
+            "JP": "牛肉をフライパンで焼く",
+            "VN": "Chiên bò trong chảo."
+        },
+        {
+            "English": "Cut tomatoes and cucumbers",
+            "KR": "토마토와 오이를 자르세요",
+            "JP": "トマトとキュウリを切る",
+            "VN": "Cắt cà chua và dưa leo."
+        },
+        {
+            "English": "Sort hamburger",
+            "KR": "햄버거를 정리하세요",
+            "JP": "ハンバーガーを並べる",
+            "VN": "Xếp bánh hamburger."
+        },
+        {
+            "English": "1. Use the orange, close the lid, plug in the power, turn on the switch.",
+            "KR": "1. 오렌지를 사용하고 뚜껑을 닫고 전원을 꽂고 스위치를 켜다.",
+            "JP": "1. オレンジを使い、蓋を閉め、電源を入れる。",
+            "VN": "1. Sử dụng cam, đóng nắp, cắm điện, bật công tắc"
+        },
+        {
+            "English": "2. Pour orange juice into a glass and decorate",
+            "KR": "2. 오렌지 주스를 유리잔에 따라 장식하세요.",
+            "JP": "2. オレンジジュースをグラスに注ぎ、飾り付ける",
+            "VN": "2. Đổ nước cam ra ly và trang trí."
+        },
+        {
+            "English": "Remove food, clean the refrigerator.",
+            "KR": "음식을 제거하고 냉장고를 청소하다.",
+            "JP": "食べ物を取り除き、冷蔵庫を掃除する。",
+            "VN": "Loại bỏ thức ăn, làm sạch tủ lạnh"
+        },
+        {
+            "English": "Arrange in the correct position.",
+            "KR": "올바른 위치에 정렬하다.",
+            "JP": "正しい位置に並べる。",
+            "VN": " Sắp xếp đúng vị trí"
+        },
+        {
+            "English": "Fix the fireplace door and fill it with firewood",
+            "KR": "벽난로 문을 고치고 장작으로 채우세요.",
+            "JP": "暖炉のドアを修理し、薪を詰める",
+            "VN": "Sửa cửa lò sưởi và đổ đầy củi."
+        },
+        {
+            "English": "Wipe clean",
+            "KR": "깨끗이 닦으세요.",
+            "JP": "掃除する",
+            "VN": "Lau sạch."
+        },
+        {
+            "English": "Treat injuries",
+            "KR": "부상을 치료하세요.",
+            "JP": "傷の治療",
+            "VN": "Sơ cứu vết thương."
+        },
+        {
+            "English": "Dress your baby warmly",
+            "KR": "아기를 따뜻하게 입히세요.",
+            "JP": "赤ちゃんを暖かく着せる",
+            "VN": "Mặc ấm cho em bé."
+        },
+        {
+            "English": "Find the fish and put it in a bowl",
+            "KR": "물고기를 찾아 그릇에 넣으세요.",
+            "JP": "魚を見つけてボウルに入れる",
+            "VN": "Tìm cá và đặt vào bát."
+        },
+        {
+            "English": "Assemble completely.",
+            "KR": "완전히 조립하다.",
+            "JP": "完全に組み立てる。",
+            "VN": "Lắp ghép hoàn chỉnh"
+        },
+        {
+            "English": "Arrange in the correct position.",
+            "KR": "올바른 위치에 정렬하다.",
+            "JP": "正しい位置に並べる。",
+            "VN": " Sắp xếp đúng vị trí"
+        },
+        {
+            "English": "Separate corn",
+            "KR": "옥수수를 분리하세요.",
+            "JP": "トウモロコシを分ける",
+            "VN": "Tách hạt ngô."
+        },
+        {
+            "English": "Pour corn into the machine",
+            "KR": "기계에 옥수수를 넣으세요.",
+            "JP": "トウモロコシを機械に入れる",
+            "VN": "Đổ ngô vào máy."
+        },
+        {
+            "English": "Start up",
+            "KR": "시작하세요.",
+            "JP": "起動する",
+            "VN": "Khởi động máy."
+        },
+        {
+            "English": "Popcorn classification",
+            "KR": "팝콘을 분류하세요.",
+            "JP": "ポップコーンを分類する",
+            "VN": "Phân loại bắp rang."
+        },
+        {
+            "English": "Throw away the meat",
+            "KR": "고기를 버리세요.",
+            "JP": "肉を捨てる",
+            "VN": "Vứt bỏ thịt."
+        },
+        {
+            "English": "Disassemble the parts",
+            "KR": "부품을 분해하세요.",
+            "JP": "部品を分解する",
+            "VN": "Tháo rời các bộ phận."
+        },
+        {
+            "English": "Clean",
+            "KR": "청소하세요.",
+            "JP": "掃除する",
+            "VN": "Làm sạch."
+        },
+        {
+            "English": "1.Remove false eyelashes",
+            "KR": "1.가짜 속눈썹을 제거하세요.",
+            "JP": "1.偽のまつげを外す",
+            "VN": "1.Tháo lông mi giả."
+        },
+        {
+            "English": "1. Move the worm..",
+            "KR": "1. 벌레를 이동시키다.",
+            "JP": "1.ミミズを移動させる。",
+            "VN": "1.Di chuyển con sâu."
+        },
+        {
+            "English": "2.Use scissors to cut",
+            "KR": "2. 가위로 자르다.",
+            "JP": "2. ハサミで切る。",
+            "VN": "2.Dùng kéo để cắt."
+        },
+        {
+            "English": "3.Open water valve and pour water",
+            "KR": "3.물 밸브를 열고 물을 부으세요.",
+            "JP": "3.水のバルブを開けて水を注ぐ",
+            "VN": "3.Mở van nước và tưới cây."
+        },
+        {
+            "English": "1.Combine all pieces",
+            "KR": "1.모든 조각을 결합하세요.",
+            "JP": "1.すべてのピースを組み合わせる",
+            "VN": "1.Kết hợp tất cả các mảnh ghép."
+        },
+        {
+            "English": "2.Mix colors to get the correct one",
+            "KR": "2.색상을 혼합하여 올바른 색을 얻으세요.",
+            "JP": "2.色を混ぜて正しい色を作る",
+            "VN": "2.Trộn màu để tạo ra màu chính xác."
+        },
+        {
+            "English": "3.Color the ladybug",
+            "KR": "3.무당벌레를 색칠하세요.",
+            "JP": "3.テントウムシに色を塗る",
+            "VN": "3.Tô màu con bọ rùa."
+        },
+        {
+            "English": "Pour colors",
+            "KR": "색상을 부으세요.",
+            "JP": "色を注ぐ",
+            "VN": "Đổ màu."
+        },
+        {
+            "English": "Mix them up",
+            "KR": "그것들을 섞으세요.",
+            "JP": "色を混ぜ合わせる",
+            "VN": "Trộn các màu lại."
+        },
+        {
+            "English": "1. Remove hair accessories and put them in the box",
+            "KR": "1. 머리 액세서리를 제거하고 상자에 넣으세요.",
+            "JP": "1. ヘアアクセサリーを外して箱に入れる",
+            "VN": "1. Tháo phụ kiện tóc và đặt vào hộp."
+        },
+        {
+            "English": "2. Use hair washing tools in the following order",
+            "KR": "2. 아래 순서대로 머리 감는 도구를 사용하세요.",
+            "JP": "2. 以下の順序でヘア洗浄ツールを使う",
+            "VN": "2. Sử dụng các dụng cụ gội đầu theo thứ tự sau."
+        },
+        {
+            "English": "Rinse with shower after shampooing and rinsing",
+            "KR": "샴푸 후 샤워로 헹구세요.",
+            "JP": "シャンプーとすすぎの後にシャワーで洗い流す",
+            "VN": "Xả nước bằng vòi sen sau khi gội và xả."
+        },
+        {
+            "English": "Drag objects and kids to right places",
+            "KR": "물건과 아이들을 올바른 위치로 끌어다 놓으세요.",
+            "JP": "オブジェクトや子供を正しい場所にドラッグする",
+            "VN": "Kéo các đồ vật và trẻ em vào đúng chỗ."
+        },
+        {
+            "English": "1.Tidy clothes, change glasses, arrange them in the correct position.",
+            "KR": "1. 옷을 정리하고, 안경을 바꾸고, 올바른 위치에 놓다.",
+            "JP": "1. 服を片付け、眼鏡を変え、正しい位置に配置する。",
+            "VN": "1. Dọn dẹp quần áo, thay kính, sắp xếp đúng vị trí"
+        },
+        {
+            "English": "2. Follow the order.",
+            "KR": "2. 순서대로 하다.",
+            "JP": "2. 順番に従う。",
+            "VN": "2. Làm theo thứ tự"
+        },
+        {
+            "English": "Rearrange the room, turn on fan and TV",
+            "KR": "방을 정리하고 선풍기와 TV를 켜세요.",
+            "JP": "部屋を整理し、扇風機とテレビをオンにする",
+            "VN": "Sắp xếp lại phòng, bật quạt và TV."
+        },
+        {
+            "English": "Drag objects and kids to right places",
+            "KR": "물건과 아이들을 올바른 장소로 끌어 놓으세요.",
+            "JP": "オブジェクトと子どもを正しい場所に移動。",
+            "VN": "Kéo các vật và trẻ em đến đúng vị trí."
+        },
+        {
+            "English": "Arrange food, pour broth, turn on stove",
+            "KR": "음식을 정리하고 육수를 붓고 스토브를 켜세요.",
+            "JP": "食べ物を整理し、スープを注ぎ、コンロをオンにする",
+            "VN": "Sắp xếp thức ăn, đổ nước dùng, bật bếp."
+        },
+        {
+            "English": "Add broth to the pot",
+            "KR": "냄비에 육수를 추가하세요.",
+            "JP": "鍋にスープを加える",
+            "VN": "Thêm nước dùng vào nồi."
+        },
+        {
+            "English": "Tap power to turn on stove",
+            "KR": "전원을 눌러 스토브를 켜세요.",
+            "JP": "コンロをオンにするために電源を押す",
+            "VN": "Nhấn nút nguồn để bật bếp."
+        },
+        {
+            "English": "Arrange like the image.",
+            "KR": "그림처럼 정렬하세요.",
+            "JP": "絵のように並べて。",
+            "VN": "Sắp xếp giống hình"
+        },
+        {
+            "English": "Tear up the calendar",
+            "KR": "달력을 찢으세요.",
+            "JP": "カレンダーを破る",
+            "VN": "Xé lịch."
+        },
+        {
+            "English": "Put the meat in the oven",
+            "KR": "고기를 오븐에 넣으세요.",
+            "JP": "肉をオーブンに入れる",
+            "VN": "Cho thịt vào lò nướng."
+        },
+        {
+            "English": "Follow the order.",
+            "KR": "순서대로 하다.",
+            "JP": "順番に従う。",
+            "VN": "Làm theo thứ tự"
+        },
+        {
+            "English": "Add clothes, detergent, softener and start the washer",
+            "KR": "옷, 세제, 섬유유연제를 추가하고 세탁기를 시작하세요.",
+            "JP": "洗濯物、洗剤、柔軟剤を追加し、洗濯機を始動する",
+            "VN": "Thêm quần áo, bột giặt, nước xả vải và khởi động máy giặt."
+        },
+        {
+            "English": "Arrange in the correct position.",
+            "KR": "올바른 위치에 정렬하다.",
+            "JP": "正しい位置に並べる。",
+            "VN": " Sắp xếp đúng vị trí"
+        },
+        {
+            "English": "1. Use in order.",
+            "KR": "1. 순서대로 사용하다.",
+            "JP": "1. 順番に使う。",
+            "VN": "1. Sử dụng theo thứ tự"
+        },
+        {
+            "English": "2. Arrange in the correct position.",
+            "KR": "2. 올바른 위치에 정렬하다.",
+            "JP": "2. 正しい位置に並べる。",
+            "VN": "2. Sắp xếp đúng vị trí"
+        },
+        {
+            "English": "Drag objects to right places",
+            "KR": "물건을 올바른 장소로 끌어 놓으세요. ",
+            "JP": "オブジェクトを正しい場所に移動。",
+            "VN": "Kéo các vật đến đúng vị trí."
+        },
+        {
+            "English": "Drag objects to right places",
+            "KR": "물건을 올바른 장소로 끌어 놓으세요. ",
+            "JP": "オブジェクトを正しい場所に移動。",
+            "VN": "Kéo các vật đến đúng vị trí."
+        },
+        {
+            "English": "1. Arrange in the correct position.",
+            "KR": "1. 올바른 위치에 정렬하다.",
+            "JP": "1. 正しい位置に並べる。",
+            "VN": "1. Sắp xếp đúng vị trí"
+        },
+        {
+            "English": "2. Move the dog.",
+            "KR": "2. 개를 이동시키다.",
+            "JP": "2. 犬を移動させる。",
+            "VN": "2. Di chuyển con chó"
+        },
+        {
+            "English": "1. Pull the curtain, tidy the clothes, arrange them in the correct position.",
+            "KR": "1. 커튼을 당기고, 옷을 정리하고, 올바른 위치에 놓다.",
+            "JP": "1. カーテンを引き、服を片付け、正しい位置に配置する。",
+            "VN": "1. Kéo rèm, dọn quần áo, sắp xếp đúng vị trí."
+        },
+        {
+            "English": "2. Clean the cobwebs.",
+            "KR": "2. 거미줄을 청소하다.",
+            "JP": "2. クモの巣を掃除する。",
+            "VN": "2. Làm sạch mạng nhện."
+        },
+        {
+            "English": "3. Use the vacuum cleaner.",
+            "KR": "3. 진공청소기를 사용하다.",
+            "JP": "3. 掃除機を使う。",
+            "VN": "3. Sử dụng máy hút bụi"
+        },
+        {
+            "English": "1. Throw junks to dustbin",
+            "KR": "1. 쓰레기를 쓰레기통에 버리세요.",
+            "JP": "1. ゴミをゴミ箱に捨てる",
+            "VN": "1. Vứt rác vào thùng."
+        },
+        {
+            "English": "2. Clean up all stains",
+            "KR": "2. 모든 얼룩을 청소하세요.",
+            "JP": "2. すべての汚れを掃除する",
+            "VN": "2. Dọn sạch các vết bẩn."
+        },
+        {
+            "English": "3. Drag object to right place",
+            "KR": "3. 물건을 올바른 위치로 끌어다 놓으세요.",
+            "JP": "3. オブジェクトを正しい位置にドラッグする",
+            "VN": "3. Kéo đồ vật vào đúng chỗ."
+        },
+        {
+            "English": "Touch the dog to send it out",
+            "KR": "개를 터치하여 내보내세요.",
+            "JP": "犬をタップして外に出す",
+            "VN": "Chạm vào con chó để đuổi nó ra."
+        },
+        {
+            "English": "Sort clothes into baskets",
+            "KR": "옷을 바구니에 분류하세요.",
+            "JP": "洗濯物をバスケットに仕分けする",
+            "VN": "Phân loại quần áo vào các giỏ."
+        },
+        {
+            "English": "Use a vacuum to clean the floor",
+            "KR": "진공청소기를 사용하여 바닥을 청소하세요.",
+            "JP": "掃除機を使って床を掃除する",
+            "VN": "Dùng máy hút bụi để làm sạch sàn nhà."
+        },
+        {
+            "English": "1. Unplug and disassemble the fan.",
+            "KR": "1. 팬을 분리하고 전원을 뽑으세요.",
+            "JP": "1. ファンを分解して電源を抜く。",
+            "VN": "1. Rút điện và tháo rời quạt."
+        },
+        {
+            "English": "2. Clean using the given tools.",
+            "KR": "2. 제공된 도구로 청소하세요.",
+            "JP": "2. 指定の道具で掃除する。",
+            "VN": "2. Dùng dụng cụ đã cung cấp để làm sạch."
+        },
+        {
+            "English": "3. Reassemble and plug it back in.",
+            "KR": "3. 팬을 다시 조립하고 전원을 연결하세요.",
+            "JP": "3. ファンを再組立てして電源を入れる。",
+            "VN": "3. Lắp lại quạt và cắm điện."
+        },
+        {
+            "English": "Build the snowman",
+            "KR": "눈사람을 만드세요.",
+            "JP": "雪だるまを作る",
+            "VN": "Xây người tuyết."
+        },
+        {
+            "English": "Arrange cakes properly",
+            "KR": "케이크를 올바르게 정리하세요.",
+            "JP": "ケーキを正しく並べる",
+            "VN": "Sắp xếp bánh đúng cách."
+        },
+        {
+            "English": "Pull ribbon onto lid",
+            "KR": "뚜껑에 리본 걸기.",
+            "JP": "蓋にリボンを引く。",
+            "VN": "Kéo ruy băng lên nắp hộp."
+        },
+        {
+            "English": "Follow the path",
+            "KR": "경로를 따르세요.",
+            "JP": "道に沿って進む",
+            "VN": "Đi theo con đường."
+        },
+        {
+            "English": "1. Drag pens to the box",
+            "KR": "1. 펜을 상자에 끌어다 놓으세요.",
+            "JP": "1. ペンをボックスにドラッグする",
+            "VN": "1. Kéo bút vào hộp."
+        },
+        {
+            "English": "2. Plug pen caps",
+            "KR": "2. 펜 뚜껑을 닫으세요.",
+            "JP": "2. ペンのキャップをはめる",
+            "VN": "2. Đậy nắp bút."
+        },
+        {
+            "English": "Plug the vacuum cleaner",
+            "KR": "진공청소기를 연결하세요.",
+            "JP": "掃除機を差し込む",
+            "VN": "Cắm máy hút bụi."
+        },
+        {
+            "English": "Clean the floor",
+            "KR": "바닥을 청소하세요.",
+            "JP": "床を掃除する",
+            "VN": "Lau sàn."
+        },
+        {
+            "English": "Drag the keyboards to right places",
+            "KR": "키보드를 올바른 위치로 끌어다 놓으세요.",
+            "JP": "キーボードを正しい位置にドラッグする",
+            "VN": "Kéo phím đàn vào đúng vị trí."
+        },
+        {
+            "English": "1. Arrange in the correct position.",
+            "KR": "1. 올바른 위치에 정렬하다.",
+            "JP": "1. 正しい位置に並べる。",
+            "VN": "1. Sắp xếp đúng vị trí"
+        },
+        {
+            "English": "Tap to remove item from the basket",
+            "KR": "바구니에서 물건을 제거하려면 탭하세요.",
+            "JP": "カゴからアイテムを取り除くためにタップする",
+            "VN": "Chạm để gỡ vật dụng ra khỏi giỏ."
+        },
+        {
+            "English": "Arrange into position",
+            "KR": "위치에 정렬하세요.",
+            "JP": "配置する",
+            "VN": "Sắp xếp vào vị trí."
+        },
+        {
+            "English": "1. Open the cupboard.",
+            "KR": "1. 찬장을 열다.",
+            "JP": "1. 戸棚を開ける。",
+            "VN": "1. Mở tủ."
+        },
+        {
+            "English": "2.Follow the recipe.",
+            "KR": "2. 레시피대로 하다.",
+            "JP": "2. レシピに従う。",
+            "VN": "2. Làm theo công thức."
+        },
+        {
+            "English": "3. Make fire.",
+            "KR": "3. 불을 피우다.",
+            "JP": "3. 火を起こす。",
+            "VN": "3. Tạo lửa"
+        },
+        {
+            "English": "Drag to the correct position.",
+            "KR": "올바른 위치로 드래그하다.",
+            "JP": "正しい位置にドラッグする。",
+            "VN": "Kéo đúng vị trí"
+        },
+        {
+            "English": "Place in the correct position.",
+            "KR": "올바른 위치에 놓다.",
+            "JP": "正しい位置に置く。",
+            "VN": "Đặt đúng vị trí"
+        },
+        {
+            "English": "Remove fur.",
+            "KR": "털을 제거하다.",
+            "JP": "毛を取り除く。",
+            "VN": "Loại bỏ lông thú."
+        },
+        {
+            "English": "Pull up the curtain",
+            "KR": "커튼을 올리세요.",
+            "JP": "カーテンを引き上げる",
+            "VN": "Kéo rèm lên."
+        },
+        {
+            "English": "Wipe dirt off the window",
+            "KR": "창문에서 먼지를 닦으세요.",
+            "JP": "窓の汚れを拭き取る",
+            "VN": "Lau sạch bụi bẩn trên cửa sổ."
+        },
+        {
+            "English": "Open the fan to correct the picture",
+            "KR": "선풍기를 열어 그림을 수정하세요.",
+            "JP": "扇風機を開いて写真を正しく直す",
+            "VN": "Mở quạt để chỉnh ảnh cho đúng."
+        },
+        {
+            "English": "1. Arrange in the correct position.",
+            "KR": "1. 올바른 위치에 정렬하다.",
+            "JP": "1. 正しい位置に並べる。",
+            "VN": "1. Sắp xếp đúng vị trí"
+        },
+        {
+            "English": "1. Swipe to find items.",
+            "KR": "1. 아이템을 스와이프하여 찾다.",
+            "JP": "1. アイテムをスワイプで探す。",
+            "VN": "1. Vuốt để tìm đồ"
+        },
+        {
+            "English": "2. Place accessories in the correct position.",
+            "KR": "2. 액세서리를 놓다.",
+            "JP": "2. アクセサリーを置く。",
+            "VN": "2. Đặt phụ kiện đúng vị trí"
+        },
+        {
+            "English": "Dress up the groom",
+            "KR": "신랑을 차려입히세요.",
+            "JP": "花婿をドレスアップする",
+            "VN": "Trang trí chú rể."
+        },
+        {
+            "English": "Drag socks to right places",
+            "KR": "양말을 올바른 위치로 끌어다 놓으세요.",
+            "JP": "靴下を正しい場所にドラッグする",
+            "VN": "Kéo tất vào đúng chỗ."
+        },
+        {
+            "English": "Remove moss",
+            "KR": "이끼를 제거하다.",
+            "JP": "苔を取り除く。",
+            "VN": "Loại bỏ rêu."
+        },
+        {
+            "English": "Pull the lid",
+            "KR": "뚜껑을 당기다.",
+            "JP": "蓋を引き抜く。",
+            "VN": "Kéo nắp đậy"
+        },
+        {
+            "English": "Use tool to remove dirt",
+            "KR": "도구를 사용하여 오염을 제거하다.",
+            "JP": "道具を使って汚れを取り除く。",
+            "VN": "Làm theo thứ tự"
+        },
+        {
+            "English": "Drag trees to right places",
+            "KR": "나무를 적절한 장소로 옮기다.",
+            "JP": "木を適切な場所に移動する。",
+            "VN": "Kéo cây vào đúng chỗ."
+        },
+        {
+            "English": "Pour water",
+            "KR": "물을 붓다.",
+            "JP": "水を注ぐ。",
+            "VN": "Đổ nước"
+        },
+        {
+            "English": "Swipe up to score",
+            "KR": "위로 스와이프하여 점수를 얻으세요.",
+            "JP": "スワイプアップしてスコアを獲得する",
+            "VN": "Vuốt lên để ghi điểm."
+        },
+        {
+            "English": "1. Close the sink lid, add vegetables, turn on the water, then remove them.",
+            "KR": "1. 싱크대 뚜껑을 닫고, 채소를 넣고 물을 틀어 흐르게 한 후, 채소를 꺼낸다.",
+            "JP": "1. シンクのふたを閉めて、野菜を入れ、水を流してから取り出す。",
+            "VN": "1. Đóng nắp bồn rửa, cho rau vào, mở nước rồi lấy rau ra."
+        },
+        {
+            "English": "2. Sharpen knives, peel carrots and radishes.",
+            "KR": "2. 칼을 갈고, 당근과 무를 벗긴다.",
+            "JP": "2. ナイフを研ぎ、にんじんと大根をむく。",
+            "VN": "2. Mài dao, gọt cà rốt và củ cải."
+        },
+        {
+            "English": "3. Set plates, cut vegetables, place on plates, then clean up.",
+            "KR": "3. 접시를 세팅하고, 채소를 썰어 접시에 담고, 정리한다.",
+            "JP": "3. 皿をセットし、野菜を切って皿に載せ、片付ける。",
+            "VN": "3. Sắp đĩa, cắt rau, đặt lên đĩa rồi dọn dẹp."
+        },
+        {
+            "English": "Rotate circles to complete the shape",
+            "KR": "원을 회전하여 모양을 완성하세요.",
+            "JP": "円を回転させて形を完成させる",
+            "VN": "Xoay các vòng tròn để hoàn thành hình dạng."
+        },
+        {
+            "English": "Drag the chess pieces to right places",
+            "KR": "체스 말을 올바른 위치로 끌어다 놓으세요.",
+            "JP": "チェスの駒を正しい位置にドラッグする",
+            "VN": "Kéo các quân cờ vào đúng chỗ."
+        },
+        {
+            "English": "Tap to drop the nail in to the hole",
+            "KR": "구멍에 못을 떨어뜨리려면 탭하세요.",
+            "JP": "釘を穴に落とすためにタップする",
+            "VN": "Chạm để thả đinh vào lỗ."
+        },
+        {
+            "English": "Arrange like the image.",
+            "KR": "그림처럼 정렬하세요.",
+            "JP": "絵のように並べて。",
+            "VN": "Sắp xếp giống hình"
+        },
+        {
+            "English": "Arrange like the image on the vase.",
+            "KR": "꽃병처럼 배열하세요.",
+            "JP": "花瓶のように並べてください。",
+            "VN": "Sắp xếp giống hình trên bình hoa"
+        },
+        {
+            "English": "Complete the picture",
+            "KR": "그림을 완성하세요.",
+            "JP": "絵を完成させる",
+            "VN": "Hoàn thành bức tranh."
+        },
+        {
+            "English": "Drag objects and tap to collect 5 stars",
+            "KR": "물체를 끌어다 놓고 탭하여 5개의 별을 모으세요.",
+            "JP": "オブジェクトをドラッグしてタップして星を5つ集める",
+            "VN": "Kéo đồ vật và chạm để thu thập 5 ngôi sao."
+        },
+        {
+            "English": "SETTINGS",
+            "KR": "설정",
+            "JP": "設定",
+            "VN": "Cài đặt"
+        },
+        {
+            "English": "Music",
+            "KR": "음악",
+            "JP": "音楽",
+            "VN": "Âm nhạc"
+        },
+        {
+            "English": "Sound",
+            "KR": "소리",
+            "JP": "サウンド",
+            "VN": "Âm thanh"
+        },
+        {
+            "English": "Vibration",
+            "KR": "진동",
+            "JP": "振動",
+            "VN": "Rung"
+        },
+        {
+            "English": "RATE US",
+            "KR": "평가하기",
+            "JP": "評価する",
+            "VN": "Đánh giá chúng tôi"
+        },
+        {
+            "English": "PAUSE",
+            "KR": "일시 정지",
+            "JP": "一時停止",
+            "VN": "Tạm dừng"
+        },
+        {
+            "English": "HINT",
+            "KR": "힌트",
+            "JP": "ヒント",
+            "VN": "Gợi ý"
+        },
+        {
+            "English": "Good jobs!",
+            "KR": "잘했어요!",
+            "JP": "よくできました！",
+            "VN": "Làm tốt lắm!"
+        },
+        {
+            "English": "Well done!",
+            "KR": "훌륭해요!",
+            "JP": "お見事です！",
+            "VN": "Xuất sắc!"
+        },
+        {
+            "English": "Out of time",
+            "KR": "시간 초과",
+            "JP": "時間切れ",
+            "VN": "Hết giờ"
+        },
+        {
+            "English": "REMOVE ADS",
+            "KR": "광고 제거",
+            "JP": "広告を削除",
+            "VN": "Xóa quảng cáo"
+        },
+        {
+            "English": "Remove obligatory ads and bottom banner ads. Retain optional ads for extra rewards.",
+            "KR": "강제 광고와 하단 배너 광고를 제거합니다. 추가 보상을 위한 선택적 광고는 유지됩니다.",
+            "JP": "強制広告と下部バナー広告を削除します。追加報酬のためのオプション広告は保持します。",
+            "VN": "Xóa quảng cáo bắt buộc và quảng cáo banner ở dưới. Giữ lại quảng cáo tùy chọn để nhận thêm thưởng."
+        },
+        {
+            "English": "Amazing!",
+            "KR": "놀라워요!",
+            "JP": "素晴らしい！",
+            "VN": "Tuyệt vời!"
+        },
+        {
+            "English": "... NEW LEVELS INCOMING ...",
+            "KR": "... 새로운 레벨이 곧 추가됩니다 ...",
+            "JP": "... 新しいレベルが登場 ...",
+            "VN": "... Cấp độ mới sắp ra mắt ..."
+        },
+        {
+            "English": "Loading",
+            "KR": "로딩 중",
+            "JP": "読み込み",
+            "VN": "Đang tải"
+        },
+        {
+            "English": "Please let us know what you think!",
+            "KR": "귀하의 의견을 알려주세요!",
+            "JP": "ご意見をお聞かせください！",
+            "VN": "Hãy cho chúng tôi biết ý kiến của bạn!"
+        },
+        {
+            "English": "UNLOCK",
+            "KR": "잠금 해제",
+            "JP": "アンロック",
+            "VN": "Mở khóa"
+        },
+        {
+            "English": "Unlock by passing level",
+            "KR": "레벨을 통과하여 잠금 해제",
+            "JP": "レベルをクリアしてアンロック",
+            "VN": "Mở khóa bằng cách vượt qua cấp độ"
+        },
+        {
+            "English": "Impressive!",
+            "KR": "인상적이에요!",
+            "JP": "印象的！",
+            "VN": "Ấn tượng!"
+        },
+        {
+            "English": "PLAY",
+            "KR": "실행",
+            "JP": "プレイ",
+            "VN": "CHƠI"
+        },
+        {
+            "English": "Languages",
+            "KR": "언어",
+            "JP": "言語",
+            "VN": "Ngôn ngữ"
+        },
+        {
+            "English": "SPECIAL LEVEL",
+            "KR": "스페셜 레벨",
+            "JP": "スペシャルレベル",
+            "VN": "CẤP ĐỘ ĐẶC BIỆT"
+        },
+        {
+            "English": "to unlock",
+            "KR": "잠금 해제",
+            "JP": "アンロックする",
+            "VN": "để mở khóa"
+        },
+        {
+            "English": "English",
+            "KR": "영어",
+            "JP": "英語",
+            "VN": "Tiếng Anh"
+        },
+        {
+            "English": "Japanese",
+            "KR": "일본어",
+            "JP": "日本語",
+            "VN": "Tiếng Nhật"
+        },
+        {
+            "English": "Korean",
+            "KR": "한국어",
+            "JP": "韓国語",
+            "VN": "Tiếng Hàn"
+        },
+        {
+            "English": "Vietnamese",
+            "KR": "베트남어",
+            "JP": "ベトナム語",
+            "VN": "Tiếng Việt"
+        },
+        {
+            "English": "Take the shortcut to skip this level",
+            "KR": "지름길로 레벨 건너뛰기.",
+            "JP": "ショートカットでレベルをスキップ。",
+            "VN": "Đi đường tắt để bỏ qua cấp độ này"
+        },
+        {
+            "English": "OK",
+            "KR": "네",
+            "JP": "はい",
+            "VN": "Đồng ý"
+        },
+        {
+            "English": "Remove obligatory ads and bottom banner ads.",
+            "KR": "필수 광고와 하단 배너 광고 제거.",
+            "JP": "強制広告と下部バナー広告を削除。",
+            "VN": "Loại bỏ quảng cáo bắt buộc và quảng cáo biểu ngữ dưới cùng."
+        },
+        {
+            "English": "NO ADS",
+            "KR": "광고 없음",
+            "JP": "広告なし",
+            "VN": "XÓA QUẢNG CÁO"
+        },
+        {
+            "English": "NO ADS, JUST FUN",
+            "KR": "광고 없음, 웃겨!",
+            "JP": "広告なし、おもしろい",
+            "VN": "XÓA QUẢNG CÁO, CHỈ VUI VẺ"
+        },
+        {
+            "English": "Remove obligatory ads",
+            "KR": "필수 광고 제거",
+            "JP": "強制広告を削除",
+            "VN": "Loại bỏ quảng cáo bắt buộc"
+        },
+        {
+            "English": "Remove bottom banner ads",
+            "KR": "하단 배너 광고 제거",
+            "JP": "下部バナー広告を削除",
+            "VN": "Loại bỏ quảng cáo dưới cùng"
+        },
+        {
+            "English": "Unlock all Special levels",
+            "KR": "모든 스페셜 레벨 잠금 해제",
+            "JP": "すべてのスペシャルレベルをアンロック",
+            "VN": "Mở khóa tất cả cấp độ đặc biệt"
+        },
+        {
+            "English": "Offline Play",
+            "KR": "오프라인 플레이",
+            "JP": "オフラインプレイ",
+            "VN": "Chơi ngoại tuyến"
+        },
+        {
+            "English": "Unlimited Time",
+            "KR": "무제한 시간",
+            "JP": "無制限の時間",
+            "VN": "Thời gian không giới hạn"
+        },
+        {
+            "English": "NO ADS PACK",
+            "KR": "광고 없는 팩",
+            "JP": "広告なしパック",
+            "VN": "GÓI KHÔNG QUẢNG CÁO"
+        },
+        {
+            "English": "SKIP LEVEL",
+            "KR": "레벨 건너뛰기",
+            "JP": "レベルスキップ",
+            "VN": "BỎ QUA CẤP ĐỘ"
+        },
+        {
+            "English": "FREE",
+            "KR": "무료",
+            "JP": "無料",
+            "VN": "MIỄN PHÍ"
+        },
+        {
+            "English": "RESTORE PURCHASES",
+            "KR": "구매 복원",
+            "JP": "購入復元",
+            "VN": "KHÔI PHỤC MUA HÀNG"
+        },
+        {
+            "English": "Select the corect items to help the girl get ready for bed.",
+            "KR": "소녀가 잠자리에 들 준비를 돕기 위해 올바른 아이템을 선택하세요.",
+            "JP": "寝る準備を手伝うため、正しいアイテムを選ぶ。",
+            "VN": "Chọn đồ đúng để giúp cô bé chuẩn bị đi ngủ."
+        },
+        {
+            "English": "Take the girl's phone away.",
+            "KR": "소녀의 휴대폰을 치우세요.",
+            "JP": "女の子の携帯を取り上げる。",
+            "VN": "Lấy điện thoại của cô bé đi."
+        },
+        {
+            "English": "Turn off the night light",
+            "KR": "야간 조명을 끄세요.",
+            "JP": "ナイトライトを消す。",
+            "VN": "Tắt đèn ngủ."
+        },
+        {
+            "English": "Make bubble milk tea for customers follow these steps",
+            "KR": "고객을 위해 버블 밀크티를 만드는 방법:",
+            "JP": "お客様のためにタピオカミルクティーを作る手順：",
+            "VN": "Làm trà sữa trân châu cho khách theo các bước sau:"
+        },
+        {
+            "English": "Add topping",
+            "KR": "토핑 추가.",
+            "JP": "トッピングを加える。",
+            "VN": "Thêm topping."
+        },
+        {
+            "English": "Pour tea, then add correct milk",
+            "KR": "차를 붓고, 적절한 우유 추가.",
+            "JP": "お茶を注ぎ、正しいミルクを加える。",
+            "VN": "Rót trà, sau đó thêm loại sữa đúng."
+        },
+        {
+            "English": "Add ice, seal cover, shake well and insert correct straw",
+            "KR": "얼음을 넣고 뚜껑을 닫은 뒤 잘 흔들고, 올바른 빨대를 꽂으세요.",
+            "JP": "氷を入れ、蓋を閉じてよく振り、適切なストローを挿す。",
+            "VN": "Cho đá, đậy nắp, lắc đều và cắm đúng ống hút."
+        },
+        {
+            "English": "1. Unplug the power, take apart the parts, and clean them with the tools in order.",
+            "KR": "1. 전원을 뽑고, 부품을 분리한 뒤 도구를 사용해 순서대로 청소하세요.",
+            "JP": "1. 電源を抜き、パーツを分解し、順番にツールで掃除する。",
+            "VN": "1. Rút điện, tháo rời các bộ phận, sau đó làm sạch bằng dụng cụ theo thứ tự."
+        },
+        {
+            "English": "2. Reassemble the air conditioner and plug it in.",
+            "KR": "2. 에어컨을 재조립하고 전원을 꽂으세요.",
+            "JP": "2. エアコンを再組み立てし、電源を差し込む。",
+            "VN": "2.Lắp lại máy điều hòa và cắm điện."
+        },
+        {
+            "English": "Follow the steps in order",
+            "KR": "순서를 따르세요.",
+            "JP": "手順に従う。",
+            "VN": "Làm theo các bước theo thứ tự."
+        },
+        {
+            "English": "Turn on the computer",
+            "KR": "컴퓨터를 켜세요.",
+            "JP": "コンピューターを起動する。",
+            "VN": "Bật máy tính."
+        },
+        {
+            "English": "Make 15 different tanghulu 4 ingredients each",
+            "KR": "4가지 재료로 15개의 탕후루를 만드세요.",
+            "JP": "4つの材料を使って15種類の糖葫蘆（タンフールー）を作る。",
+            "VN": "Làm 15 xiên kẹo hồ lô, mỗi xiên 4 nguyên liệu."
+        },
+        {
+            "English": "Chop tomatoes and beef, then plate",
+            "KR": "토마토와 소고기를 썰어 접시에 담기.",
+            "JP": "トマトと牛肉を刻み、盛り付ける。",
+            "VN": "Cắt nhỏ cà chua và thịt bò, sau đó bày ra đĩa."
+        },
+        {
+            "English": "Follow these steps",
+            "KR": "순서를 따르세요.",
+            "JP": "手順に従う。",
+            "VN": "Làm theo các bước."
+        },
+        {
+            "English": "1. Add water to the rice, then put it in the pot.",
+            "KR": "1. 쌀에 물을 넣기. 냄비에 넣기.",
+            "JP": "1. 米に水を加える。鍋に入れる。",
+            "VN": "1. Thêm nước vào gạo. Rồi cho vào nồi."
+        },
+        {
+            "English": "Press to cook, wait, then open the lid.",
+            "KR": "취사 버튼을 누르고 기다리기. 뚜껑 열기.",
+            "JP": "炊飯ボタンを押し、待つ。蓋を開ける。",
+            "VN": "Nhấn để nấu, chờ đợi. Sau đó mở nắp."
+        },
+        {
+            "English": "2. Peel the carrot and cucumber, discard the peels, and close the lid.",
+            "KR": "2. 당근과 오이를 깎고 껍질을 버린 뒤 뚜껑 닫기.",
+            "JP": "2. にんじんときゅうりの皮をむき、皮を捨て、蓋を閉める。",
+            "VN": "2. Gọt vỏ cà rốt và dưa leo, bỏ vỏ, rồi đóng nắp."
+        },
+        {
+            "English": "3. Slice the ingredients and place them on a plate.",
+            "KR": "3. 재료를 썰어 접시에 올리기.",
+            "JP": "3. 材料をスライスし、皿に盛る。",
+            "VN": "3. Cắt nguyên liệu và xếp lên đĩa."
+        },
+        {
+            "English": "1. Place the seaweed first, spread rice on it, then add the ingredients.",
+            "KR": "1. 김을 먼저 놓고 밥을 펴고, 재료를 올리기.",
+            "JP": "1. まず海苔を置き、ご飯を広げ、具材をのせる。",
+            "VN": "1. Đặt rong biển trước, trải cơm lên, rồi thêm nguyên liệu."
+        },
+        {
+            "English": "2. Roll the kimbap using the bamboo mat, then place it on a plate.",
+            "KR": "2. 대나무 발로 김밥을 말아 접시에 올리기.",
+            "JP": "2. 巻きすを使って巻き、皿にのせる。",
+            "VN": "2. Cuộn kimbap bằng mành tre, rồi đặt lên đĩa."
+        },
+        {
+            "English": "1. Cut the kimbap and arrange it on a plate.",
+            "KR": "1. 김밥을 자르고 접시에 놓기.",
+            "JP": "1. キンパを切って皿に並べる。",
+            "VN": "1. Cắt kimbap và xếp lên đĩa."
+        },
+        {
+            "English": "2. Add ginger and wasabi to the plate to finish.",
+            "KR": "2. 생강과 와사비를 추가하여 마무리하기.",
+            "JP": "2. 生姜とわさびを添えて仕上げる。",
+            "VN": "2. Thêm gừng và wasabi để hoàn thành."
+        },
+        {
+            "English": "Detach PC parts and clean them all",
+            "KR": "PC 부품을 분리하고 모두 청소하기.",
+            "JP": "PCの部品を取り外し、すべて掃除する。",
+            "VN": "Tháo rời linh kiện PC và làm sạch tất cả."
+        },
+        {
+            "English": "Decorate the pasta plate as follows",
+            "KR": "파스타 접시를 다음과 같이 장식하기.",
+            "JP": "パスタの皿を次のように飾る。",
+            "VN": "Trang trí đĩa pasta như sau."
+        },
+        {
+            "English": "1. Unplug the air conditioner and take it apart.",
+            "KR": "1. 에어컨의 전원을 빼고 분해하기.",
+            "JP": "1. エアコンのプラグを抜き、分解する。",
+            "VN": "1. Rút phích cắm điều hòa và tháo rời bộ phận."
+        },
+        {
+            "English": "2. Clean the air conditioner step by step with the given tools.",
+            "KR": "2. 제공된 도구로 단계별로 청소하기.",
+            "JP": "2. 指定された道具で順番に掃除する。",
+            "VN": "2. Dùng dụng cụ được cung cấp để làm sạch từng bước."
+        },
+        {
+            "English": "3. Reassemble the air  conditioner and plug it in.",
+            "KR": "3. 에어컨을 다시 조립하고 전원을 연결하기.",
+            "JP": "3. エアコンを元に戻し、プラグを差し込む。",
+            "VN": "3. Lắp lại điều hòa và cắm điện."
+        },
+        {
+            "English": "1. Find and sort the trash into the right bins.",
+            "KR": "1. 쓰레기를 찾아 올바른 통에 분류하기.",
+            "JP": "1. ゴミを見つけて正しいゴミ箱に分別する。",
+            "VN": "1. Tìm và phân loại rác vào đúng thùng."
+        },
+        {
+            "English": "2. Use a broom to sweep the floor clean.",
+            "KR": "2. 빗자루로 바닥을 깨끗이 쓸기.",
+            "JP": "2. ほうきで床をきれいに掃く。",
+            "VN": "2. Dùng chổi quét sạch sàn."
+        },
+        {
+            "English": "Tear the picture from the top to bottom",
+            "KR": "사진을 위에서 아래로 찢기.",
+            "JP": "上から下へ写真を破る。",
+            "VN": "Xé bức tranh từ trên xuống dưới."
+        },
+        {
+            "English": "Follow these steps for the cat's bright teeth",
+            "KR": "고양이의 빛나는 치아를 위한 단계를 따르세요.",
+            "JP": "猫の歯をピカピカにする手順に従う。",
+            "VN": "Làm theo các bước để răng mèo sáng bóng."
+        },
+        {
+            "English": "Assemble the bench and paint",
+            "KR": "벤치를 조립하고 페인트칠하기.",
+            "JP": "ベンチを組み立てて塗装する。",
+            "VN": "Lắp ráp băng ghế và sơn."
+        },
+        {
+            "English": "Assemble and place the gate to the right place",
+            "KR": "문을 조립하고 올바른 위치에 배치하기.",
+            "JP": "門を組み立て、正しい位置に配置する。",
+            "VN": "Lắp ráp và đặt cổng vào đúng vị trí."
+        },
+        {
+            "English": "Wash chicken and veggies",
+            "KR": "닭고기와 채소를 씻기.",
+            "JP": "鶏肉と野菜を洗う。",
+            "VN": "Rửa thịt gà và rau."
+        },
+        {
+            "English": "Cut veggies and plate",
+            "KR": "채소를 썰어 접시에 담기.",
+            "JP": "野菜を切り、皿に盛る。",
+            "VN": "Cắt rau và bày ra đĩa."
+        },
+        {
+            "English": "1. Use a craft knife to cut the paper into a cloud shape, then apply glue.",
+            "KR": "1. 공예용 칼로 종이를 구름 모양으로 자르고 풀을 바르기.",
+            "JP": "1. カッターで紙を雲の形に切り、のりを塗る。",
+            "VN": "Dùng dao thủ công cắt giấy thành hình đám mây, sau đó bôi keo."
+        },
+        {
+            "English": "2. Stick the cotton onto the paper to form a cloud shape.",
+            "KR": "2. 종이에 솜을 붙여 구름 모양 만들기.",
+            "JP": "2. 綿を紙に貼り付け、雲の形を作る。",
+            "VN": "Dán bông gòn lên giấy để tạo hình đám mây."
+        },
+        {
+            "English": "3. Add expressions to the cloud.",
+            "KR": "3. 구름에 표정을 추가하기.",
+            "JP": "3. 雲に表情を加える。",
+            "VN": "Thêm biểu cảm cho đám mây."
+        },
+        {
+            "English": "1. Pull the paper strip from the multicolored roll to form a circular.",
+            "KR": "1. 다채로운 종이 롤에서 종이를 당겨 원형으로 만들기.",
+            "JP": "1. カラフルな紙ロールから紙を引き出し、円形にする。",
+            "VN": "Kéo dải giấy từ cuộn nhiều màu để tạo thành hình tròn."
+        },
+        {
+            "English": "2. Pull the same-colored circular papers together to form a strip.",
+            "KR": "2. 같은 색의 원형 종이를 연결하여 띠 모양 만들기.",
+            "JP": "2. 同じ色の円形の紙をつなげて帯を作る。",
+            "VN": "Kéo các giấy tròn cùng màu lại với nhau để tạo thành dải."
+        },
+        {
+            "English": "Arrange the cloud and color strips as shown in the picture.",
+            "KR": "구름과 색 띠를 그림과 같이 배치하기.",
+            "JP": "雲とカラフルな帯を画像のように配置する。",
+            "VN": "Sắp xếp đám mây và dải màu như trong hình."
+        },
+        {
+            "English": "Unlock level by",
+            "KR": "다음 방법으로 레벨 잠금 해제:",
+            "JP": "次の方法でレベルをアンロック:",
+            "VN": "Mở khóa cấp độ bằng cách:"
+        },
+        {
+            "English": "Collect",
+            "KR": "수집하기",
+            "JP": "集める",
+            "VN": "Thu thập"
+        }
+    ]
+}
