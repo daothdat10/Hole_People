@@ -1,0 +1,1790 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bf32d431d862814987e3ac9e1e3ff47, type: 3}
+  m_Name: Level2
+  m_EditorClassIdentifier: 
+  ID: 1
+  gridData:
+    width: 18
+    height: 20
+    widthDoorOut: 3
+    heightDoorOut: 3
+    listCell:
+    - i: 0
+      j: 0
+      cellType: 0
+    - i: 0
+      j: 1
+      cellType: 0
+    - i: 0
+      j: 2
+      cellType: 0
+    - i: 0
+      j: 3
+      cellType: 0
+    - i: 0
+      j: 4
+      cellType: 0
+    - i: 0
+      j: 5
+      cellType: 0
+    - i: 0
+      j: 6
+      cellType: 0
+    - i: 0
+      j: 7
+      cellType: 0
+    - i: 0
+      j: 8
+      cellType: 0
+    - i: 0
+      j: 9
+      cellType: 0
+    - i: 0
+      j: 10
+      cellType: 0
+    - i: 0
+      j: 11
+      cellType: 0
+    - i: 0
+      j: 12
+      cellType: 0
+    - i: 0
+      j: 13
+      cellType: 0
+    - i: 0
+      j: 14
+      cellType: 0
+    - i: 0
+      j: 15
+      cellType: 0
+    - i: 0
+      j: 16
+      cellType: 0
+    - i: 0
+      j: 17
+      cellType: 0
+    - i: 1
+      j: 0
+      cellType: 0
+    - i: 1
+      j: 1
+      cellType: 0
+    - i: 1
+      j: 2
+      cellType: 0
+    - i: 1
+      j: 3
+      cellType: 0
+    - i: 1
+      j: 4
+      cellType: 0
+    - i: 1
+      j: 5
+      cellType: 0
+    - i: 1
+      j: 6
+      cellType: 0
+    - i: 1
+      j: 7
+      cellType: 0
+    - i: 1
+      j: 8
+      cellType: 0
+    - i: 1
+      j: 9
+      cellType: 0
+    - i: 1
+      j: 10
+      cellType: 0
+    - i: 1
+      j: 11
+      cellType: 0
+    - i: 1
+      j: 12
+      cellType: 0
+    - i: 1
+      j: 13
+      cellType: 0
+    - i: 1
+      j: 14
+      cellType: 0
+    - i: 1
+      j: 15
+      cellType: 0
+    - i: 1
+      j: 16
+      cellType: 0
+    - i: 1
+      j: 17
+      cellType: 0
+    - i: 2
+      j: 0
+      cellType: 0
+    - i: 2
+      j: 1
+      cellType: 0
+    - i: 2
+      j: 2
+      cellType: 0
+    - i: 2
+      j: 3
+      cellType: 0
+    - i: 2
+      j: 4
+      cellType: 0
+    - i: 2
+      j: 5
+      cellType: 0
+    - i: 2
+      j: 6
+      cellType: 0
+    - i: 2
+      j: 7
+      cellType: 0
+    - i: 2
+      j: 8
+      cellType: 0
+    - i: 2
+      j: 9
+      cellType: 0
+    - i: 2
+      j: 10
+      cellType: 0
+    - i: 2
+      j: 11
+      cellType: 0
+    - i: 2
+      j: 12
+      cellType: 0
+    - i: 2
+      j: 13
+      cellType: 0
+    - i: 2
+      j: 14
+      cellType: 0
+    - i: 2
+      j: 15
+      cellType: 0
+    - i: 2
+      j: 16
+      cellType: 0
+    - i: 2
+      j: 17
+      cellType: 0
+    - i: 3
+      j: 0
+      cellType: 0
+    - i: 3
+      j: 1
+      cellType: 0
+    - i: 3
+      j: 2
+      cellType: 0
+    - i: 3
+      j: 3
+      cellType: 0
+    - i: 3
+      j: 4
+      cellType: 0
+    - i: 3
+      j: 5
+      cellType: 0
+    - i: 3
+      j: 6
+      cellType: 0
+    - i: 3
+      j: 7
+      cellType: 0
+    - i: 3
+      j: 8
+      cellType: 0
+    - i: 3
+      j: 9
+      cellType: 0
+    - i: 3
+      j: 10
+      cellType: 0
+    - i: 3
+      j: 11
+      cellType: 0
+    - i: 3
+      j: 12
+      cellType: 0
+    - i: 3
+      j: 13
+      cellType: 0
+    - i: 3
+      j: 14
+      cellType: 0
+    - i: 3
+      j: 15
+      cellType: 0
+    - i: 3
+      j: 16
+      cellType: 0
+    - i: 3
+      j: 17
+      cellType: 0
+    - i: 4
+      j: 0
+      cellType: 0
+    - i: 4
+      j: 1
+      cellType: 0
+    - i: 4
+      j: 2
+      cellType: 0
+    - i: 4
+      j: 3
+      cellType: 0
+    - i: 4
+      j: 4
+      cellType: 0
+    - i: 4
+      j: 5
+      cellType: 0
+    - i: 4
+      j: 6
+      cellType: 0
+    - i: 4
+      j: 7
+      cellType: 0
+    - i: 4
+      j: 8
+      cellType: 0
+    - i: 4
+      j: 9
+      cellType: 0
+    - i: 4
+      j: 10
+      cellType: 0
+    - i: 4
+      j: 11
+      cellType: 0
+    - i: 4
+      j: 12
+      cellType: 0
+    - i: 4
+      j: 13
+      cellType: 0
+    - i: 4
+      j: 14
+      cellType: 0
+    - i: 4
+      j: 15
+      cellType: 0
+    - i: 4
+      j: 16
+      cellType: 0
+    - i: 4
+      j: 17
+      cellType: 0
+    - i: 5
+      j: 0
+      cellType: 0
+    - i: 5
+      j: 1
+      cellType: 0
+    - i: 5
+      j: 2
+      cellType: 0
+    - i: 5
+      j: 3
+      cellType: 0
+    - i: 5
+      j: 4
+      cellType: 0
+    - i: 5
+      j: 5
+      cellType: 0
+    - i: 5
+      j: 6
+      cellType: 0
+    - i: 5
+      j: 7
+      cellType: 0
+    - i: 5
+      j: 8
+      cellType: 0
+    - i: 5
+      j: 9
+      cellType: 0
+    - i: 5
+      j: 10
+      cellType: 0
+    - i: 5
+      j: 11
+      cellType: 0
+    - i: 5
+      j: 12
+      cellType: 0
+    - i: 5
+      j: 13
+      cellType: 0
+    - i: 5
+      j: 14
+      cellType: 0
+    - i: 5
+      j: 15
+      cellType: 0
+    - i: 5
+      j: 16
+      cellType: 0
+    - i: 5
+      j: 17
+      cellType: 0
+    - i: 6
+      j: 0
+      cellType: 0
+    - i: 6
+      j: 1
+      cellType: 0
+    - i: 6
+      j: 2
+      cellType: 0
+    - i: 6
+      j: 3
+      cellType: 0
+    - i: 6
+      j: 4
+      cellType: 0
+    - i: 6
+      j: 5
+      cellType: 0
+    - i: 6
+      j: 6
+      cellType: 0
+    - i: 6
+      j: 7
+      cellType: 0
+    - i: 6
+      j: 8
+      cellType: 0
+    - i: 6
+      j: 9
+      cellType: 0
+    - i: 6
+      j: 10
+      cellType: 0
+    - i: 6
+      j: 11
+      cellType: 0
+    - i: 6
+      j: 12
+      cellType: 0
+    - i: 6
+      j: 13
+      cellType: 0
+    - i: 6
+      j: 14
+      cellType: 0
+    - i: 6
+      j: 15
+      cellType: 0
+    - i: 6
+      j: 16
+      cellType: 0
+    - i: 6
+      j: 17
+      cellType: 0
+    - i: 7
+      j: 0
+      cellType: 0
+    - i: 7
+      j: 1
+      cellType: 0
+    - i: 7
+      j: 2
+      cellType: 0
+    - i: 7
+      j: 3
+      cellType: 0
+    - i: 7
+      j: 4
+      cellType: 0
+    - i: 7
+      j: 5
+      cellType: 0
+    - i: 7
+      j: 6
+      cellType: 0
+    - i: 7
+      j: 7
+      cellType: 0
+    - i: 7
+      j: 8
+      cellType: 0
+    - i: 7
+      j: 9
+      cellType: 0
+    - i: 7
+      j: 10
+      cellType: 0
+    - i: 7
+      j: 11
+      cellType: 0
+    - i: 7
+      j: 12
+      cellType: 0
+    - i: 7
+      j: 13
+      cellType: 0
+    - i: 7
+      j: 14
+      cellType: 0
+    - i: 7
+      j: 15
+      cellType: 0
+    - i: 7
+      j: 16
+      cellType: 0
+    - i: 7
+      j: 17
+      cellType: 0
+    - i: 8
+      j: 0
+      cellType: 0
+    - i: 8
+      j: 1
+      cellType: 0
+    - i: 8
+      j: 2
+      cellType: 0
+    - i: 8
+      j: 3
+      cellType: 0
+    - i: 8
+      j: 4
+      cellType: 0
+    - i: 8
+      j: 5
+      cellType: 0
+    - i: 8
+      j: 6
+      cellType: 0
+    - i: 8
+      j: 7
+      cellType: 0
+    - i: 8
+      j: 8
+      cellType: 0
+    - i: 8
+      j: 9
+      cellType: 0
+    - i: 8
+      j: 10
+      cellType: 0
+    - i: 8
+      j: 11
+      cellType: 0
+    - i: 8
+      j: 12
+      cellType: 0
+    - i: 8
+      j: 13
+      cellType: 0
+    - i: 8
+      j: 14
+      cellType: 0
+    - i: 8
+      j: 15
+      cellType: 0
+    - i: 8
+      j: 16
+      cellType: 0
+    - i: 8
+      j: 17
+      cellType: 0
+    - i: 9
+      j: 0
+      cellType: 0
+    - i: 9
+      j: 1
+      cellType: 0
+    - i: 9
+      j: 2
+      cellType: 0
+    - i: 9
+      j: 3
+      cellType: 0
+    - i: 9
+      j: 4
+      cellType: 0
+    - i: 9
+      j: 5
+      cellType: 0
+    - i: 9
+      j: 6
+      cellType: 0
+    - i: 9
+      j: 7
+      cellType: 0
+    - i: 9
+      j: 8
+      cellType: 0
+    - i: 9
+      j: 9
+      cellType: 0
+    - i: 9
+      j: 10
+      cellType: 0
+    - i: 9
+      j: 11
+      cellType: 0
+    - i: 9
+      j: 12
+      cellType: 0
+    - i: 9
+      j: 13
+      cellType: 0
+    - i: 9
+      j: 14
+      cellType: 0
+    - i: 9
+      j: 15
+      cellType: 0
+    - i: 9
+      j: 16
+      cellType: 0
+    - i: 9
+      j: 17
+      cellType: 0
+    - i: 10
+      j: 0
+      cellType: 0
+    - i: 10
+      j: 1
+      cellType: 0
+    - i: 10
+      j: 2
+      cellType: 0
+    - i: 10
+      j: 3
+      cellType: 0
+    - i: 10
+      j: 4
+      cellType: 0
+    - i: 10
+      j: 5
+      cellType: 0
+    - i: 10
+      j: 6
+      cellType: 0
+    - i: 10
+      j: 7
+      cellType: 0
+    - i: 10
+      j: 8
+      cellType: 0
+    - i: 10
+      j: 9
+      cellType: 0
+    - i: 10
+      j: 10
+      cellType: 0
+    - i: 10
+      j: 11
+      cellType: 0
+    - i: 10
+      j: 12
+      cellType: 0
+    - i: 10
+      j: 13
+      cellType: 0
+    - i: 10
+      j: 14
+      cellType: 0
+    - i: 10
+      j: 15
+      cellType: 0
+    - i: 10
+      j: 16
+      cellType: 0
+    - i: 10
+      j: 17
+      cellType: 0
+    - i: 11
+      j: 0
+      cellType: 0
+    - i: 11
+      j: 1
+      cellType: 0
+    - i: 11
+      j: 2
+      cellType: 0
+    - i: 11
+      j: 3
+      cellType: 0
+    - i: 11
+      j: 4
+      cellType: 0
+    - i: 11
+      j: 5
+      cellType: 0
+    - i: 11
+      j: 6
+      cellType: 0
+    - i: 11
+      j: 7
+      cellType: 0
+    - i: 11
+      j: 8
+      cellType: 0
+    - i: 11
+      j: 9
+      cellType: 0
+    - i: 11
+      j: 10
+      cellType: 0
+    - i: 11
+      j: 11
+      cellType: 0
+    - i: 11
+      j: 12
+      cellType: 0
+    - i: 11
+      j: 13
+      cellType: 0
+    - i: 11
+      j: 14
+      cellType: 0
+    - i: 11
+      j: 15
+      cellType: 0
+    - i: 11
+      j: 16
+      cellType: 0
+    - i: 11
+      j: 17
+      cellType: 0
+    - i: 12
+      j: 0
+      cellType: 0
+    - i: 12
+      j: 1
+      cellType: 0
+    - i: 12
+      j: 2
+      cellType: 0
+    - i: 12
+      j: 3
+      cellType: 0
+    - i: 12
+      j: 4
+      cellType: 0
+    - i: 12
+      j: 5
+      cellType: 0
+    - i: 12
+      j: 6
+      cellType: 0
+    - i: 12
+      j: 7
+      cellType: 0
+    - i: 12
+      j: 8
+      cellType: 0
+    - i: 12
+      j: 9
+      cellType: 0
+    - i: 12
+      j: 10
+      cellType: 0
+    - i: 12
+      j: 11
+      cellType: 0
+    - i: 12
+      j: 12
+      cellType: 0
+    - i: 12
+      j: 13
+      cellType: 0
+    - i: 12
+      j: 14
+      cellType: 0
+    - i: 12
+      j: 15
+      cellType: 0
+    - i: 12
+      j: 16
+      cellType: 0
+    - i: 12
+      j: 17
+      cellType: 0
+    - i: 13
+      j: 0
+      cellType: 0
+    - i: 13
+      j: 1
+      cellType: 0
+    - i: 13
+      j: 2
+      cellType: 0
+    - i: 13
+      j: 3
+      cellType: 0
+    - i: 13
+      j: 4
+      cellType: 0
+    - i: 13
+      j: 5
+      cellType: 0
+    - i: 13
+      j: 6
+      cellType: 0
+    - i: 13
+      j: 7
+      cellType: 0
+    - i: 13
+      j: 8
+      cellType: 0
+    - i: 13
+      j: 9
+      cellType: 0
+    - i: 13
+      j: 10
+      cellType: 0
+    - i: 13
+      j: 11
+      cellType: 0
+    - i: 13
+      j: 12
+      cellType: 0
+    - i: 13
+      j: 13
+      cellType: 0
+    - i: 13
+      j: 14
+      cellType: 0
+    - i: 13
+      j: 15
+      cellType: 0
+    - i: 13
+      j: 16
+      cellType: 0
+    - i: 13
+      j: 17
+      cellType: 0
+    - i: 14
+      j: 0
+      cellType: 0
+    - i: 14
+      j: 1
+      cellType: 0
+    - i: 14
+      j: 2
+      cellType: 0
+    - i: 14
+      j: 3
+      cellType: 0
+    - i: 14
+      j: 4
+      cellType: 0
+    - i: 14
+      j: 5
+      cellType: 0
+    - i: 14
+      j: 6
+      cellType: 0
+    - i: 14
+      j: 7
+      cellType: 0
+    - i: 14
+      j: 8
+      cellType: 0
+    - i: 14
+      j: 9
+      cellType: 0
+    - i: 14
+      j: 10
+      cellType: 0
+    - i: 14
+      j: 11
+      cellType: 0
+    - i: 14
+      j: 12
+      cellType: 0
+    - i: 14
+      j: 13
+      cellType: 0
+    - i: 14
+      j: 14
+      cellType: 0
+    - i: 14
+      j: 15
+      cellType: 0
+    - i: 14
+      j: 16
+      cellType: 0
+    - i: 14
+      j: 17
+      cellType: 0
+    - i: 15
+      j: 0
+      cellType: 0
+    - i: 15
+      j: 1
+      cellType: 0
+    - i: 15
+      j: 2
+      cellType: 0
+    - i: 15
+      j: 3
+      cellType: 0
+    - i: 15
+      j: 4
+      cellType: 0
+    - i: 15
+      j: 5
+      cellType: 0
+    - i: 15
+      j: 6
+      cellType: 0
+    - i: 15
+      j: 7
+      cellType: 0
+    - i: 15
+      j: 8
+      cellType: 0
+    - i: 15
+      j: 9
+      cellType: 0
+    - i: 15
+      j: 10
+      cellType: 0
+    - i: 15
+      j: 11
+      cellType: 0
+    - i: 15
+      j: 12
+      cellType: 0
+    - i: 15
+      j: 13
+      cellType: 0
+    - i: 15
+      j: 14
+      cellType: 0
+    - i: 15
+      j: 15
+      cellType: 0
+    - i: 15
+      j: 16
+      cellType: 0
+    - i: 15
+      j: 17
+      cellType: 0
+    - i: 16
+      j: 0
+      cellType: 0
+    - i: 16
+      j: 1
+      cellType: 1
+    - i: 16
+      j: 2
+      cellType: 1
+    - i: 16
+      j: 3
+      cellType: 0
+    - i: 16
+      j: 4
+      cellType: 1
+    - i: 16
+      j: 5
+      cellType: 0
+    - i: 16
+      j: 6
+      cellType: 1
+    - i: 16
+      j: 7
+      cellType: 1
+    - i: 16
+      j: 8
+      cellType: 0
+    - i: 16
+      j: 9
+      cellType: 0
+    - i: 16
+      j: 10
+      cellType: 1
+    - i: 16
+      j: 11
+      cellType: 1
+    - i: 16
+      j: 12
+      cellType: 1
+    - i: 16
+      j: 13
+      cellType: 1
+    - i: 16
+      j: 14
+      cellType: 0
+    - i: 16
+      j: 15
+      cellType: 1
+    - i: 16
+      j: 16
+      cellType: 1
+    - i: 16
+      j: 17
+      cellType: 0
+    - i: 17
+      j: 0
+      cellType: 1
+    - i: 17
+      j: 1
+      cellType: 1
+    - i: 17
+      j: 2
+      cellType: 1
+    - i: 17
+      j: 3
+      cellType: 1
+    - i: 17
+      j: 4
+      cellType: 1
+    - i: 17
+      j: 5
+      cellType: 1
+    - i: 17
+      j: 6
+      cellType: 1
+    - i: 17
+      j: 7
+      cellType: 1
+    - i: 17
+      j: 8
+      cellType: 1
+    - i: 17
+      j: 9
+      cellType: 1
+    - i: 17
+      j: 10
+      cellType: 1
+    - i: 17
+      j: 11
+      cellType: 1
+    - i: 17
+      j: 12
+      cellType: 1
+    - i: 17
+      j: 13
+      cellType: 1
+    - i: 17
+      j: 14
+      cellType: 1
+    - i: 17
+      j: 15
+      cellType: 1
+    - i: 17
+      j: 16
+      cellType: 1
+    - i: 17
+      j: 17
+      cellType: 1
+    - i: 18
+      j: 0
+      cellType: 1
+    - i: 18
+      j: 1
+      cellType: 1
+    - i: 18
+      j: 2
+      cellType: 1
+    - i: 18
+      j: 3
+      cellType: 1
+    - i: 18
+      j: 4
+      cellType: 1
+    - i: 18
+      j: 5
+      cellType: 1
+    - i: 18
+      j: 6
+      cellType: 1
+    - i: 18
+      j: 7
+      cellType: 1
+    - i: 18
+      j: 8
+      cellType: 1
+    - i: 18
+      j: 9
+      cellType: 1
+    - i: 18
+      j: 10
+      cellType: 1
+    - i: 18
+      j: 11
+      cellType: 1
+    - i: 18
+      j: 12
+      cellType: 1
+    - i: 18
+      j: 13
+      cellType: 1
+    - i: 18
+      j: 14
+      cellType: 1
+    - i: 18
+      j: 15
+      cellType: 1
+    - i: 18
+      j: 16
+      cellType: 1
+    - i: 18
+      j: 17
+      cellType: 1
+    - i: 19
+      j: 0
+      cellType: 1
+    - i: 19
+      j: 1
+      cellType: 1
+    - i: 19
+      j: 2
+      cellType: 1
+    - i: 19
+      j: 3
+      cellType: 1
+    - i: 19
+      j: 4
+      cellType: 1
+    - i: 19
+      j: 5
+      cellType: 1
+    - i: 19
+      j: 6
+      cellType: 1
+    - i: 19
+      j: 7
+      cellType: 1
+    - i: 19
+      j: 8
+      cellType: 1
+    - i: 19
+      j: 9
+      cellType: 1
+    - i: 19
+      j: 10
+      cellType: 1
+    - i: 19
+      j: 11
+      cellType: 1
+    - i: 19
+      j: 12
+      cellType: 1
+    - i: 19
+      j: 13
+      cellType: 1
+    - i: 19
+      j: 14
+      cellType: 1
+    - i: 19
+      j: 15
+      cellType: 1
+    - i: 19
+      j: 16
+      cellType: 1
+    - i: 19
+      j: 17
+      cellType: 1
+    listDoorOut:
+    - i: 0
+      j: 0
+      posX: 4
+      posY: 1
+      posZ: 18.5
+      colorType: 8
+      doorType: 1
+      slotType: 0
+    - i: 0
+      j: 1
+      posX: 0
+      posY: 1
+      posZ: 18.5
+      colorType: 2
+      doorType: 1
+      slotType: 0
+    - i: 0
+      j: 2
+      posX: -4
+      posY: 1
+      posZ: 18.5
+      colorType: 0
+      doorType: 1
+      slotType: 0
+    - i: 1
+      j: 0
+      posX: 4
+      posY: 1
+      posZ: 22.5
+      colorType: 6
+      doorType: 1
+      slotType: 0
+    - i: 1
+      j: 1
+      posX: 0
+      posY: 1
+      posZ: 22.5
+      colorType: 0
+      doorType: 1
+      slotType: 0
+    - i: 1
+      j: 2
+      posX: -4
+      posY: 1
+      posZ: 22.5
+      colorType: 8
+      doorType: 1
+      slotType: 0
+    - i: 2
+      j: 0
+      posX: 4
+      posY: 1
+      posZ: 26.5
+      colorType: 8
+      doorType: 1
+      slotType: 0
+    - i: 2
+      j: 1
+      posX: 0
+      posY: 1
+      posZ: 26.5
+      colorType: 2
+      doorType: 1
+      slotType: 0
+    - i: 2
+      j: 2
+      posX: -4
+      posY: 1
+      posZ: 26.5
+      colorType: 6
+      doorType: 1
+      slotType: 0
+    listDoorIn:
+    - posX: -7
+      posY: 0
+      posZ: -8
+      colorType: 0
+      doorType: 0
+      slotType: 0
+    - posX: -2
+      posY: 0
+      posZ: -8
+      colorType: 6
+      doorType: 0
+      slotType: 0
+    - posX: 2.5
+      posY: 0
+      posZ: -8
+      colorType: 8
+      doorType: 0
+      slotType: 0
+    - posX: 7
+      posY: 0
+      posZ: -8
+      colorType: 2
+      doorType: 0
+      slotType: 0
+    listStickMan:
+    - posX: -5.5
+      posY: 0
+      posZ: 2.5
+      colorType: 2
+    - posX: -6.5
+      posY: 0
+      posZ: 2.5
+      colorType: 2
+    - posX: -7.5
+      posY: 0
+      posZ: 2.5
+      colorType: 2
+    - posX: -8.5
+      posY: 0
+      posZ: 2.5
+      colorType: 2
+    - posX: -5.5
+      posY: 0
+      posZ: 3.5
+      colorType: 2
+    - posX: -6.5
+      posY: 0
+      posZ: 3.5
+      colorType: 2
+    - posX: -7.5
+      posY: 0
+      posZ: 3.5
+      colorType: 2
+    - posX: -8.5
+      posY: 0
+      posZ: 3.5
+      colorType: 2
+    - posX: -5.5
+      posY: 0
+      posZ: 4.5
+      colorType: 2
+    - posX: -6.5
+      posY: 0
+      posZ: 4.5
+      colorType: 2
+    - posX: -7.5
+      posY: 0
+      posZ: 4.5
+      colorType: 2
+    - posX: -8.5
+      posY: 0
+      posZ: 4.5
+      colorType: 2
+    - posX: -5.5
+      posY: 0
+      posZ: 5.5
+      colorType: 2
+    - posX: -6.5
+      posY: 0
+      posZ: 5.5
+      colorType: 2
+    - posX: -7.5
+      posY: 0
+      posZ: 5.5
+      colorType: 2
+    - posX: -8.5
+      posY: 0
+      posZ: 5.5
+      colorType: 2
+    - posX: -5.5
+      posY: 0
+      posZ: 6.5
+      colorType: 2
+    - posX: -6.5
+      posY: 0
+      posZ: 6.5
+      colorType: 2
+    - posX: -7.5
+      posY: 0
+      posZ: 6.5
+      colorType: 2
+    - posX: -8.5
+      posY: 0
+      posZ: 6.5
+      colorType: 2
+    - posX: -5.5
+      posY: 0
+      posZ: 7.5
+      colorType: 2
+    - posX: -6.5
+      posY: 0
+      posZ: 7.5
+      colorType: 2
+    - posX: -7.5
+      posY: 0
+      posZ: 7.5
+      colorType: 2
+    - posX: -8.5
+      posY: 0
+      posZ: 7.5
+      colorType: 2
+    - posX: -5.5
+      posY: 0
+      posZ: 8.5
+      colorType: 2
+    - posX: -6.5
+      posY: 0
+      posZ: 8.5
+      colorType: 2
+    - posX: -7.5
+      posY: 0
+      posZ: 8.5
+      colorType: 2
+    - posX: -8.5
+      posY: 0
+      posZ: 8.5
+      colorType: 2
+    - posX: -5.5
+      posY: 0
+      posZ: 9.5
+      colorType: 2
+    - posX: -6.5
+      posY: 0
+      posZ: 9.5
+      colorType: 2
+    - posX: -7.5
+      posY: 0
+      posZ: 9.5
+      colorType: 2
+    - posX: -8.5
+      posY: 0
+      posZ: 9.5
+      colorType: 2
+    - posX: -1.5
+      posY: 0
+      posZ: 2.5
+      colorType: 8
+    - posX: -2.5
+      posY: 0
+      posZ: 2.5
+      colorType: 8
+    - posX: -3.5
+      posY: 0
+      posZ: 2.5
+      colorType: 8
+    - posX: -4.5
+      posY: 0
+      posZ: 2.5
+      colorType: 8
+    - posX: -1.5
+      posY: 0
+      posZ: 3.5
+      colorType: 8
+    - posX: -2.5
+      posY: 0
+      posZ: 3.5
+      colorType: 8
+    - posX: -3.5
+      posY: 0
+      posZ: 3.5
+      colorType: 8
+    - posX: -4.5
+      posY: 0
+      posZ: 3.5
+      colorType: 8
+    - posX: -1.5
+      posY: 0
+      posZ: 4.5
+      colorType: 8
+    - posX: -2.5
+      posY: 0
+      posZ: 4.5
+      colorType: 8
+    - posX: -3.5
+      posY: 0
+      posZ: 4.5
+      colorType: 8
+    - posX: -4.5
+      posY: 0
+      posZ: 4.5
+      colorType: 8
+    - posX: -1.5
+      posY: 0
+      posZ: 5.5
+      colorType: 8
+    - posX: -2.5
+      posY: 0
+      posZ: 5.5
+      colorType: 8
+    - posX: -3.5
+      posY: 0
+      posZ: 5.5
+      colorType: 8
+    - posX: -4.5
+      posY: 0
+      posZ: 5.5
+      colorType: 8
+    - posX: -1.5
+      posY: 0
+      posZ: 6.5
+      colorType: 8
+    - posX: -2.5
+      posY: 0
+      posZ: 6.5
+      colorType: 8
+    - posX: -3.5
+      posY: 0
+      posZ: 6.5
+      colorType: 8
+    - posX: -4.5
+      posY: 0
+      posZ: 6.5
+      colorType: 8
+    - posX: -1.5
+      posY: 0
+      posZ: 7.5
+      colorType: 8
+    - posX: -2.5
+      posY: 0
+      posZ: 7.5
+      colorType: 8
+    - posX: -3.5
+      posY: 0
+      posZ: 7.5
+      colorType: 8
+    - posX: -4.5
+      posY: 0
+      posZ: 7.5
+      colorType: 8
+    - posX: -1.5
+      posY: 0
+      posZ: 8.5
+      colorType: 8
+    - posX: -2.5
+      posY: 0
+      posZ: 8.5
+      colorType: 8
+    - posX: -3.5
+      posY: 0
+      posZ: 8.5
+      colorType: 8
+    - posX: -4.5
+      posY: 0
+      posZ: 8.5
+      colorType: 8
+    - posX: -1.5
+      posY: 0
+      posZ: 9.5
+      colorType: 8
+    - posX: -2.5
+      posY: 0
+      posZ: 9.5
+      colorType: 8
+    - posX: -3.5
+      posY: 0
+      posZ: 9.5
+      colorType: 8
+    - posX: -4.5
+      posY: 0
+      posZ: 9.5
+      colorType: 8
+    - posX: 2.5
+      posY: 0
+      posZ: 2.5
+      colorType: 6
+    - posX: 1.5
+      posY: 0
+      posZ: 2.5
+      colorType: 6
+    - posX: 0.5
+      posY: 0
+      posZ: 2.5
+      colorType: 6
+    - posX: -0.5
+      posY: 0
+      posZ: 2.5
+      colorType: 6
+    - posX: 2.5
+      posY: 0
+      posZ: 3.5
+      colorType: 6
+    - posX: 1.5
+      posY: 0
+      posZ: 3.5
+      colorType: 6
+    - posX: 0.5
+      posY: 0
+      posZ: 3.5
+      colorType: 6
+    - posX: -0.5
+      posY: 0
+      posZ: 3.5
+      colorType: 6
+    - posX: 2.5
+      posY: 0
+      posZ: 4.5
+      colorType: 6
+    - posX: 1.5
+      posY: 0
+      posZ: 4.5
+      colorType: 6
+    - posX: 0.5
+      posY: 0
+      posZ: 4.5
+      colorType: 6
+    - posX: -0.5
+      posY: 0
+      posZ: 4.5
+      colorType: 6
+    - posX: 2.5
+      posY: 0
+      posZ: 5.5
+      colorType: 6
+    - posX: 1.5
+      posY: 0
+      posZ: 5.5
+      colorType: 6
+    - posX: 0.5
+      posY: 0
+      posZ: 5.5
+      colorType: 6
+    - posX: -0.5
+      posY: 0
+      posZ: 5.5
+      colorType: 6
+    - posX: 2.5
+      posY: 0
+      posZ: 6.5
+      colorType: 6
+    - posX: 1.5
+      posY: 0
+      posZ: 6.5
+      colorType: 6
+    - posX: 0.5
+      posY: 0
+      posZ: 6.5
+      colorType: 6
+    - posX: -0.5
+      posY: 0
+      posZ: 6.5
+      colorType: 6
+    - posX: 2.5
+      posY: 0
+      posZ: 7.5
+      colorType: 6
+    - posX: 1.5
+      posY: 0
+      posZ: 7.5
+      colorType: 6
+    - posX: 0.5
+      posY: 0
+      posZ: 7.5
+      colorType: 6
+    - posX: -0.5
+      posY: 0
+      posZ: 7.5
+      colorType: 6
+    - posX: 2.5
+      posY: 0
+      posZ: 8.5
+      colorType: 6
+    - posX: 1.5
+      posY: 0
+      posZ: 8.5
+      colorType: 6
+    - posX: 0.5
+      posY: 0
+      posZ: 8.5
+      colorType: 6
+    - posX: -0.5
+      posY: 0
+      posZ: 8.5
+      colorType: 6
+    - posX: 2.5
+      posY: 0
+      posZ: 9.5
+      colorType: 6
+    - posX: 1.5
+      posY: 0
+      posZ: 9.5
+      colorType: 6
+    - posX: 0.5
+      posY: 0
+      posZ: 9.5
+      colorType: 6
+    - posX: -0.5
+      posY: 0
+      posZ: 9.5
+      colorType: 6
+    - posX: 6.5
+      posY: 0
+      posZ: 2.5
+      colorType: 0
+    - posX: 5.5
+      posY: 0
+      posZ: 2.5
+      colorType: 0
+    - posX: 4.5
+      posY: 0
+      posZ: 2.5
+      colorType: 0
+    - posX: 3.5
+      posY: 0
+      posZ: 2.5
+      colorType: 0
+    - posX: 6.5
+      posY: 0
+      posZ: 3.5
+      colorType: 0
+    - posX: 5.5
+      posY: 0
+      posZ: 3.5
+      colorType: 0
+    - posX: 4.5
+      posY: 0
+      posZ: 3.5
+      colorType: 0
+    - posX: 3.5
+      posY: 0
+      posZ: 3.5
+      colorType: 0
+    - posX: 6.5
+      posY: 0
+      posZ: 4.5
+      colorType: 0
+    - posX: 5.5
+      posY: 0
+      posZ: 4.5
+      colorType: 0
+    - posX: 4.5
+      posY: 0
+      posZ: 4.5
+      colorType: 0
+    - posX: 3.5
+      posY: 0
+      posZ: 4.5
+      colorType: 0
+    - posX: 6.5
+      posY: 0
+      posZ: 5.5
+      colorType: 0
+    - posX: 5.5
+      posY: 0
+      posZ: 5.5
+      colorType: 0
+    - posX: 4.5
+      posY: 0
+      posZ: 5.5
+      colorType: 0
+    - posX: 3.5
+      posY: 0
+      posZ: 5.5
+      colorType: 0
+    - posX: 6.5
+      posY: 0
+      posZ: 6.5
+      colorType: 0
+    - posX: 5.5
+      posY: 0
+      posZ: 6.5
+      colorType: 0
+    - posX: 4.5
+      posY: 0
+      posZ: 6.5
+      colorType: 0
+    - posX: 3.5
+      posY: 0
+      posZ: 6.5
+      colorType: 0
+    - posX: 6.5
+      posY: 0
+      posZ: 7.5
+      colorType: 0
+    - posX: 5.5
+      posY: 0
+      posZ: 7.5
+      colorType: 0
+    - posX: 4.5
+      posY: 0
+      posZ: 7.5
+      colorType: 0
+    - posX: 3.5
+      posY: 0
+      posZ: 7.5
+      colorType: 0
+    - posX: 6.5
+      posY: 0
+      posZ: 8.5
+      colorType: 0
+    - posX: 5.5
+      posY: 0
+      posZ: 8.5
+      colorType: 0
+    - posX: 4.5
+      posY: 0
+      posZ: 8.5
+      colorType: 0
+    - posX: 3.5
+      posY: 0
+      posZ: 8.5
+      colorType: 0
+    - posX: 6.5
+      posY: 0
+      posZ: 9.5
+      colorType: 0
+    - posX: 5.5
+      posY: 0
+      posZ: 9.5
+      colorType: 0
+    - posX: 4.5
+      posY: 0
+      posZ: 9.5
+      colorType: 0
+    - posX: 3.5
+      posY: 0
+      posZ: 9.5
+      colorType: 0
+    - posX: 8.5
+      posY: 0
+      posZ: 2.5
+      colorType: 8
+    - posX: 7.5
+      posY: 0
+      posZ: 2.5
+      colorType: 8
+    - posX: 8.5
+      posY: 0
+      posZ: 3.5
+      colorType: 8
+    - posX: 7.5
+      posY: 0
+      posZ: 3.5
+      colorType: 8
+    - posX: 8.5
+      posY: 0
+      posZ: 4.5
+      colorType: 8
+    - posX: 7.5
+      posY: 0
+      posZ: 4.5
+      colorType: 8
+    - posX: 8.5
+      posY: 0
+      posZ: 5.5
+      colorType: 8
+    - posX: 7.5
+      posY: 0
+      posZ: 5.5
+      colorType: 8
+    - posX: 8.5
+      posY: 0
+      posZ: 6.5
+      colorType: 8
+    - posX: 7.5
+      posY: 0
+      posZ: 6.5
+      colorType: 8
+    - posX: 8.5
+      posY: 0
+      posZ: 7.5
+      colorType: 8
+    - posX: 7.5
+      posY: 0
+      posZ: 7.5
+      colorType: 8
+    - posX: 8.5
+      posY: 0
+      posZ: 8.5
+      colorType: 8
+    - posX: 7.5
+      posY: 0
+      posZ: 8.5
+      colorType: 8
+    - posX: 8.5
+      posY: 0
+      posZ: 9.5
+      colorType: 8
+    - posX: 7.5
+      posY: 0
+      posZ: 9.5
+      colorType: 8
+    listWall: []
+    listWait:
+    - posX: 6
+      posY: 0
+      posZ: 14
+      slotType: 0
+    - posX: 0
+      posY: 0
+      posZ: 14
+      slotType: 0
+    - posX: -6
+      posY: 0
+      posZ: 14
+      slotType: 0

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1420804742739221763
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1420804742739221772}
+  - component: {fileID: 1420804742739221773}
+  m_Layer: 0
+  m_Name: Pooling
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1420804742739221772
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1420804742739221763}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1420804742739221773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1420804742739221763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba872389866a872499f6e5dbb02be53f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  trfUIControl: {fileID: 1533701792372847654, guid: 7390a0410abe91746b0f5696db065c47, type: 3}
+  trfUIMainMenu: {fileID: 2182111891203885073, guid: 9bab0e0fc0d0f5649849c306eb374f3d, type: 3}
+  rectVFXAnswerCorrect: {fileID: 3938350236274232932, guid: 73d1f0985bf8703469eb2e9b92f03c0e, type: 3}
+  rectVFXPickAnswerCorrect: {fileID: 2428913640099226337, guid: 36d87ccd3bae56a49b89ba0769835972, type: 3}
+  rectVFXSlotAnswerCorrect: {fileID: 5507067990571747257, guid: 0f695b62f61cb6a4f95d55e582809fff, type: 3}
+  rectTaskStories: {fileID: 275213550723373270, guid: 6eb5fac5c10e1fd4eb46170dee8abb6f, type: 3}

@@ -1,0 +1,1 @@
+{"Coin":300,"RemoveAds":false,"CurrentLevel":5,"WaitCount":1,"SuckCount":1,"UFOCount":1,"Heart":4,"LastHeartTime":"10/28/2025 11:52:45 AM","TimeLoading":4.0,"VolumeMusic":true,"VolumeSound":true,"VolumeVibration":true}
