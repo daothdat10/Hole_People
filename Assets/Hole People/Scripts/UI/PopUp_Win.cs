@@ -21,7 +21,7 @@ public class PopUp_Win : Dialog
     [SerializeField] private RectTransform targetCoin;
     [SerializeField] private List<RectTransform> rectCoins;
     public List<Vector2> beginRectCoin = new List<Vector2>();
-
+    [SerializeField] private AnimationCurve cur;
     private void Start()
     {
         Module.Event_NoticeCoin += OnChangeCoin;
@@ -38,8 +38,10 @@ public class PopUp_Win : Dialog
     {
         this.coin = coin;
 
-       
+        SoundManager.Instance.PlayFx(7);
+        SoundManager.Instance.PlayFx(9);
         
+
         listCoin.gameObject.SetActive(false);
         
         txtCoin.text = string.Concat(GameConfig.Data.Coin);
@@ -116,7 +118,7 @@ public class PopUp_Win : Dialog
             canvasClaim.DOFade(1, 0.35f);
             canvasClaim.interactable = false;
             canvasClaim.blocksRaycasts = false;
-            // Tất cả chạy cùng lúc
+            
             sq.Append(rectFeature.DOAnchorPos3D(rectFeature.anchoredPosition3D + new Vector3(100, 500f, 0), 0.5f)
                 .SetEase(Ease.OutBack));
             sq.Join(btnClaim.transform.DOScale(Vector3.one, 0.25f).SetEase(Ease.OutBounce));
@@ -125,7 +127,7 @@ public class PopUp_Win : Dialog
             sq.Join(rectFeature.DORotate(new Vector3(0, 0, 360), 0.5f)
                 .SetEase(Ease.OutQuad));
 
-            // Pop nhẹ lại về scale 1
+            
             sq.Append(rectFeature.DOScale(Vector3.one, 0.2f)
                 .SetEase(Ease.OutBounce));
 
@@ -191,49 +193,73 @@ public class PopUp_Win : Dialog
         txtCoin.text = string.Concat(GameConfig.Data.Coin);
     }
 
-    public void MotionCoin()
+    private void MotionCoin()
     {
-        // Reset vị trí coin nhỏ
+        StartCoroutine(IEMotionCoin());
+    }
+   /* public void MotionCoin()
+    {
+        
         for (int i = 0; i < rectCoins.Count; i++)
         {
             rectCoins[i].anchoredPosition = Vector3.zero;
+            rectCoins[i].localScale = Vector3.one;
             rectCoins[i].gameObject.SetActive(true);
         }
-
         listCoin.gameObject.SetActive(true);
-
         Sequence sq = DOTween.Sequence();
 
-        // --- Pha 1: coin bay ra vị trí ban đầu ---
+        
         for (int i = 0; i < rectCoins.Count; i++)
         {
             sq.Join(rectCoins[i].DOAnchorPos3D(beginRectCoin[i], 0.5f)
                 .SetEase(Ease.OutQuad));
         }
 
-        // --- Pha 2: bay về target ---
-        sq.AppendInterval(0.05f); // một chút delay cho đẹp
+        sq.AppendInterval(0.05f);
+
         sq.AppendCallback(() =>
         {
             for (int i = 0; i < rectCoins.Count; i++)
             {
-                rectCoins[i].DOMove(targetCoin.position, 0.35f)
-                    .SetEase(Ease.InCubic);
+                
+                Vector3 startPos = rectCoins[i].position-Vector3.forward;
+                Vector3 endPos = targetCoin.position;
+
+               
+                Vector3 midPoint;
+                if (i % 2 == 0)
+                    midPoint = (startPos + endPos) / 2f + Vector3.up * 1.3f + Vector3.right * 2;
+                else
+                    midPoint = (startPos + endPos) / 2f + Vector3.up * 1.3f - Vector3.right * 2;
+
+                Vector3[] path = new Vector3[] { startPos, midPoint, endPos };
+
+                
+                sq.Append(rectCoins[i].DOPath(path, 0.5f, PathType.CatmullRom)
+                    .SetEase(Ease.InOutQuad)
+                    .SetDelay(i * 0.05f)
+                    );
+                sq.Join(targetCoin.DOScale(Vector3.one*0.8f, 0.5f).SetEase(Ease.InBack));
+                sq.Join(rectCoins[i].DOScale(Vector3.one*0.8f, 0.5f).SetEase(Ease.InBack));
+                
             }
+
         });
 
-        // --- Pha 3: sau khi coin tới nơi thì ẩn coin và tăng coin thật ---
-        sq.AppendInterval(0.4f);
+       
+        sq.AppendInterval(0.9f);
         sq.AppendCallback(() =>
         {
+            sq.Join(targetCoin.DOScale(Vector3.one , 0.5f).SetEase(Ease.OutBounce));
+            
             foreach (var r in rectCoins)
                 r.gameObject.SetActive(false);
 
-            // --- Tăng coin dần ---
+           
             int oldCoin = GameConfig.Data.Coin;
             int newCoin = oldCoin + coin;
             float duration = 0.6f;
-
             DOTween.To(() => oldCoin, x =>
             {
                 oldCoin = x;
@@ -243,18 +269,81 @@ public class PopUp_Win : Dialog
             .SetEase(Ease.OutQuad)
             .OnComplete(() =>
             {
-                // cập nhật dữ liệu thật
                 GameConfig.Data.Coin = newCoin;
-              
             });
         });
+        sq.AppendInterval(0.3f);
         sq.OnComplete(() =>
         {
-            GameControl.Instance.NextLevel();
-            OnHide();
+            //GameControl.Instance.NextLevel();
+            //OnHide();
         });
-    }
+    }*/
 
+    public IEnumerator IEMotionCoin()
+    {
+       
+       
+        for (int i = 0; i < rectCoins.Count; i++)
+        {
+            rectCoins[i].anchoredPosition = Vector3.zero;
+            rectCoins[i].localScale = Vector3.one;
+            rectCoins[i].gameObject.SetActive(true);
+        }
+        listCoin.gameObject.SetActive(true);
+
+        List<Tweener> startTweens = new List<Tweener>();
+        for (int i = 0; i < rectCoins.Count; i++)
+        {
+            var t = rectCoins[i].DOAnchorPos3D(beginRectCoin[i], 0.5f).SetEase(Ease.OutQuad);
+            startTweens.Add(t);
+        }
+        yield return new WaitForSeconds(0.5f); 
+        for (int i = 0; i < rectCoins.Count; i++)
+        {
+            Vector3 startPos = rectCoins[i].position - Vector3.forward;
+            Vector3 endPos = targetCoin.position;
+
+            Vector3 midPoint = (startPos + endPos) / 2f + Vector3.up * 1.3f + ((i % 2 == 0) ? Vector3.right * 2 : -Vector3.right * 2);
+            Vector3[] path = new Vector3[] { startPos, midPoint, endPos };
+
+           rectCoins[i].DOPath(path, 0.5f, PathType.CatmullRom)
+                .SetEase(Ease.InOutQuad);
+            rectCoins[i].DOScale(Vector3.one * 0.8f, 0.5f).SetEase(Ease.OutQuint);
+
+            SoundManager.Instance.PlayFx(8);
+            yield return new WaitForSeconds(0.04f); 
+        }
+        
+        targetCoin.DOScale(Vector3.one * 0.8f, 0.5f).SetEase(Ease.OutQuint);
+        yield return new WaitForSeconds(0.55f);
+
+        targetCoin.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutBounce);
+
+        foreach (var r in rectCoins)
+            r.gameObject.SetActive(false);
+
+        int oldCoin = GameConfig.Data.Coin;
+        int newCoin = oldCoin + coin;
+        float duration = 0.6f;
+
+        DOTween.To(() => oldCoin, x =>
+        {
+            oldCoin = x;
+            txtCoin.text = oldCoin.ToString();
+        },
+        newCoin, duration)
+        .SetEase(Ease.OutQuad)
+        .OnComplete(() =>
+        {
+            GameConfig.Data.Coin = newCoin;
+        });
+
+        yield return new WaitForSeconds(duration + 0.3f);
+
+        GameControl.Instance.NextLevel();
+        OnHide();
+    }
 
 
 }

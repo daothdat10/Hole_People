@@ -7,7 +7,8 @@ using UnityEngine.UI;
 public enum HeartType
 {
     Setting,
-    Lose
+    Lose,
+        Buy
 }
 public class Popup_heart : Dialog
 {
@@ -50,14 +51,14 @@ public class Popup_heart : Dialog
     public void OnHome()
     {
        GameControl.Instance.GoToHome();
-        HeartControl.Intance.ReHeart();
+        HeartControl.Intance.UseHeart();
         OnHide();
     }
 
     public void OnRetry()
     {
         GameControl.Instance.Retry();
-        HeartControl.Intance.ReHeart();
+        HeartControl.Intance.UseHeart();
         OnHide();
     }
     public void OnHide()

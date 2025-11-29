@@ -18,10 +18,8 @@ public class LevelControl : MonoBehaviour
     public int[,] GridCell;
     public DoorOutControl[,] GridDoorOut;
 
-    public bool[,] StickManOccupied; // Tracking các cell có stickman
-    public bool[,] DoorInCell; // Tracking các cell có stickman
-   
-
+    public bool[,] StickManOccupied;
+    public bool[,] DoorInCell;
 
     [SerializeField] private CameraFit cam;
     public Transform ufoLose;
@@ -32,7 +30,7 @@ public class LevelControl : MonoBehaviour
     private int currentLevel;
     public Transform trfCell;
     public List<CellControl> listCell = new List<CellControl>();
-    [SerializeField] private Transform trfStickMan;
+    public Transform trfStickMan;
     public List<StickManControl> listStickMan = new List<StickManControl>();
     [SerializeField] private Transform trfDoorIn;
     private List<DoorInControl> listDoorin = new List<DoorInControl>();
@@ -40,6 +38,17 @@ public class LevelControl : MonoBehaviour
     public List<DoorOutControl> listDoorout = new List<DoorOutControl>();
     [SerializeField] private Transform trfWait;
     public List<WaitControl> listWait = new List<WaitControl>();
+
+    [SerializeField] private Transform trfWall;
+    public List<GameObject> listWall = new List<GameObject>();
+
+    [SerializeField] private Transform trfTurnned;
+    public List<TurnnedControl> listTurnned = new List<TurnnedControl>();
+
+    [SerializeField] private Transform trfFrozen;
+    public List<FrozenFeature> listFrozen = new List<FrozenFeature>();
+
+
 
     public List<FeatureData> featureDatas = new List<FeatureData>();
 
@@ -97,17 +106,17 @@ public class LevelControl : MonoBehaviour
 
     private IEnumerator IESetUpLevel(System.Action eventDone)
     {
-
-
+        
+        isMovingDoors = false;
         GridCell = new int[height, width];
-        StickManOccupied = new bool[height, width]; // Khởi tạo mảng tracking
-        DoorInCell = new bool[height, width]; // Khởi tạo mảng tracking
+        StickManOccupied = new bool[height, width];
+        DoorInCell = new bool[height, width];
         GridDoorOut = new DoorOutControl[heightDoorOut, widthDoorOut];
-        //cam.CamFit((float)resouce.gridData.width * 1.5f, (float)resouce.gridData.height * 1.5f);
+        LevelControl.Instance.isFrozen = false;
         float startX = -width / 2f + 0.5f;
         float startY = height / 2f - 0.5f;
         ufoLose.gameObject.SetActive(false);
-        // Setup cells
+
         for (int i = 0; i < resouce.gridData.listCell.Count; i++)
         {
             CellControl go = PoolingGame.Instance.SpawnCell(trfCell);
@@ -127,18 +136,14 @@ public class LevelControl : MonoBehaviour
                 GridCell[row, col] = i;
             }
 
-            yield return null;
+
         }
 
-
-       
-        // Trong phần Setup doors out (khoảng dòng 148-165)
         for (int i = 0; i < resouce.gridData.listDoorOut.Count; i++)
         {
             int row = resouce.gridData.listDoorOut[i].i;
             int col = resouce.gridData.listDoorOut[i].j;
 
-            // ✅ THÊM KIỂM TRA NÀY
             if (row < 0 || row >= heightDoorOut || col < 0 || col >= widthDoorOut)
             {
                 Debug.LogError($"DoorOut index out of bounds: row={row}, col={col}, heightDoorOut={heightDoorOut}, widthDoorOut={widthDoorOut}");
@@ -155,9 +160,9 @@ public class LevelControl : MonoBehaviour
             go.CallStart(resouce.gridData.listDoorOut[i], row, col);
             GridDoorOut[row, col] = go;
             listDoorout.Add(go);
-            yield return null;
+
         }
-        // Setup doors in
+
         for (int i = 0; i < resouce.gridData.listDoorIn.Count; i++)
         {
             DoorInControl go = PoolingGame.Instance.SpawnDoorIn(trfDoorIn);
@@ -168,10 +173,9 @@ public class LevelControl : MonoBehaviour
             );
             go.CallStart(resouce.gridData.listDoorIn[i]);
             listDoorin.Add(go);
-            yield return null;
+
         }
 
-        // Setup wait points
         for (int i = 0; i < resouce.gridData.listWait.Count; i++)
         {
             WaitControl go = PoolingGame.Instance.SpawnWait(trfWait);
@@ -182,9 +186,60 @@ public class LevelControl : MonoBehaviour
             );
             go.CallStart(resouce.gridData.listWait[i]);
             listWait.Add(go);
-            yield return null;
+
         }
-        List<Transform> targets = new List<Transform>();
+
+
+        for (int i = 0; i < resouce.gridData.listWall.Count; i++)
+        {
+            GameObject go = PoolingGame.Instance.SpawnWall(trfWall);
+            go.transform.localPosition = Module.ReturnVector3(
+                resouce.gridData.listWall[i].posX,
+                resouce.gridData.listWall[i].posY,
+                resouce.gridData.listWall[i].posZ
+            );
+
+            listWall.Add(go);
+
+        }
+
+        for (int i = 0; i < resouce.gridData.listTurnned.Count; i++)
+        {
+            TurnnedControl go = PoolingGame.Instance.SpawnTurnned(trfTurnned);
+            go.transform.localPosition = Module.ReturnVector3(
+                resouce.gridData.listTurnned[i].posX,
+                resouce.gridData.listTurnned[i].posY,
+                resouce.gridData.listTurnned[i].posZ
+            );
+            go.transform.localRotation = Quaternion.Euler(
+                resouce.gridData.listTurnned[i].rotX,
+                resouce.gridData.listTurnned[i].rotY,
+                resouce.gridData.listTurnned[i].rotZ
+            );
+            go.CallStart(resouce.gridData.listTurnned[i]);
+            listTurnned.Add(go);
+
+        }
+        // Setup stickman
+        for (int i = 0; i < resouce.gridData.listStickMan.Count; i++)
+        {
+            StickManControl go = PoolingGame.Instance.SpawnStickMan(trfStickMan);
+            
+            go.transform.localPosition = Module.ReturnVector3(
+                resouce.gridData.listStickMan[i].posX,
+                resouce.gridData.listStickMan[i].posY,
+                resouce.gridData.listStickMan[i].posZ
+            );
+            go.transform.localRotation = Quaternion.identity;
+            go.name = "StickMan: " + i;
+            go.CallStart(resouce.gridData.listStickMan[i]);
+            listStickMan.Add(go);
+
+        }
+
+        cam.Init(width, height);
+
+       /* List<Transform> targets = new List<Transform>();
 
         foreach (var block in listCell)
             targets.Add(block.transform);
@@ -194,33 +249,25 @@ public class LevelControl : MonoBehaviour
         foreach (var doorWait in listWait)
             targets.Add(doorWait.transform);
 
-
-        // Nếu bạn có thêm object khác (ví dụ WaitPoint, Item...), thêm ở đây:
-        // foreach (var wait in listWait) targets.Add(wait.transform);
-
-        // --- Fit camera theo tất cả object ---
         if (cam != null)
         {
-            cam.CameraFits(targets, 1.3f); // padding 1.3 cho thoáng
+            cam.CameraFits(targets, 1.2f);
 
-            // Giới hạn kích thước nhỏ nhất
-            
-        }
-
-        // Setup stickman
-        for (int i = 0; i < resouce.gridData.listStickMan.Count; i++)
+        }*/
+       yield return null;
+        for (int i = 0; i < resouce.gridData.listFrozen.Count; i++)
         {
-            StickManControl go = PoolingGame.Instance.SpawnStickMan(trfStickMan);
+            FrozenFeature go = PoolingGame.Instance.SpawnFrozen(trfFrozen);
             go.transform.localPosition = Module.ReturnVector3(
-                resouce.gridData.listStickMan[i].posX,
-                resouce.gridData.listStickMan[i].posY,
-                resouce.gridData.listStickMan[i].posZ
+                resouce.gridData.listFrozen[i].posX,
+                resouce.gridData.listFrozen[i].posY,
+                resouce.gridData.listFrozen[i].posZ
             );
-            go.CallStart(resouce.gridData.listStickMan[i]); // Trong này sẽ set StickManOccupied
-            listStickMan.Add(go);
-            yield return null;
-        }
+            go.transform.localRotation = Quaternion.identity;
+            go.CallStart(resouce.gridData.listFrozen[i]);
+            listFrozen.Add(go);
 
+        }
         yield return null;
         SetupLeveled = true;
         eventDone?.Invoke();
@@ -235,10 +282,9 @@ public class LevelControl : MonoBehaviour
         UIControl.Instance.SetUpLevel(currentLevel + 1);
     }
 
-    // Trong LevelControl.cs - hàm ClearGame()
     private void ClearGame()
     {
-        // ✅ Reset UFO Booster
+
         if (UFOBooster != null)
         {
             UFOBooster.transform.localPosition = new Vector3(-17f, 5f, 0f);
@@ -246,37 +292,36 @@ public class LevelControl : MonoBehaviour
             UFOBooster.SetActive(false);
         }
 
-        // ✅ Reset UFO Lose
+
         if (ufoLose != null)
         {
             ufoLose.gameObject.SetActive(false);
         }
 
-        // Clear list trong DoorIn trước khi disable
         for (int i = 0; i < listDoorin.Count; i++)
         {
             if (listDoorin[i] != null)
             {
                 listDoorin[i].listStickman.Clear();
-                //listDoorin[i].listCellShadow.Clear();
-                
-                listDoorin[i].gameObject.SetActive(false);
+
+
+                listDoorin[i].OnHide();
             }
         }
         listDoorin.Clear();
 
-        // Clear list trong DoorOut
+
         for (int i = 0; i < listDoorout.Count; i++)
         {
             if (listDoorout[i] != null)
             {
+                
                 listDoorout[i].listStickMan.Clear();
                 listDoorout[i].gameObject.SetActive(false);
             }
         }
         listDoorout.Clear();
 
-        // Clear list trong Wait
         for (int i = 0; i < listWait.Count; i++)
         {
             if (listWait[i] != null)
@@ -287,21 +332,43 @@ public class LevelControl : MonoBehaviour
         }
         listWait.Clear();
 
-        // Cell
+
         for (int i = 0; i < listCell.Count; i++)
         {
+            
             listCell[i].gameObject.SetActive(false);
+            
         }
         listCell.Clear();
 
-        // StickMan
+
         for (int i = 0; i < listStickMan.Count; i++)
         {
+            
+            
+            
             listStickMan[i].gameObject.SetActive(false);
         }
         listStickMan.Clear();
 
-        
+        for (int i = 0; i < listWall.Count; i++)
+        {
+            listWall[i].gameObject.SetActive(false);
+        }
+        listWall.Clear();
+
+
+        for (int i = 0; i < listTurnned.Count; i++)
+        {
+            listTurnned[i].gameObject.SetActive(false);
+        }
+        listTurnned.Clear();
+
+        for (int i = 0; i < listFrozen.Count; i++)
+        {
+            listFrozen[i].gameObject.SetActive(false);
+        }
+        listFrozen.Clear();
     }
 
     public void OnHide()
@@ -331,17 +398,17 @@ public class LevelControl : MonoBehaviour
                 int pre = i == 0 ? 0 : featureDatas[i - 1].level;
                 int CountLevel = featureDatas[i].level - pre;
 
-                int currentLevelInRange = GameConfig.Data.CurrentLevel - pre; // ✅ chỉ trừ, không gán
+                int currentLevelInRange = GameConfig.Data.CurrentLevel - pre;
                 currentFeature = (int)(((float)currentLevelInRange / (float)CountLevel) * 100);
                 nextFeature = (int)(((float)(currentLevelInRange + 1) / (float)CountLevel) * 100);
                 break;
             }
         }
 
-        GameConfig.Data.CurrentLevel++; // ✅ tăng level chính xác mỗi lần thắng
+        GameConfig.Data.CurrentLevel++;
 
         Dialog dialog = DialogManager.Instance.OpenDialog<PopUp_Win>(null, null);
-        ((PopUp_Win)dialog).CallStart(10,featureType,currentFeature,nextFeature);
+        ((PopUp_Win)dialog).CallStart(10, featureType, currentFeature, nextFeature);
 
     }
     public bool IsInsideGrid(Vector2Int cell)
@@ -352,7 +419,7 @@ public class LevelControl : MonoBehaviour
 
     public bool CheckWin()
     {
-        // Mặc định là win cho đến khi tìm thấy 1 DoorOut đang bật
+
         bool allHidden = true;
 
         for (int i = 0; i < listDoorout.Count; i++)
@@ -360,7 +427,7 @@ public class LevelControl : MonoBehaviour
             if (listDoorout[i] != null && listDoorout[i].gameObject.activeInHierarchy)
             {
                 allHidden = false;
-                break; // chỉ cần 1 cái bật là không win
+                break;
             }
         }
 
@@ -375,7 +442,7 @@ public class LevelControl : MonoBehaviour
 
     public void OnLose()
     {
-        
+
         if (PeningGame) return;
         if (!GamePlaying) return;
         GamePlaying = false;
@@ -384,7 +451,7 @@ public class LevelControl : MonoBehaviour
         {
             listDoorin[i].DropLose();
         }
-        
+
         StartCoroutine(IELose());
 
     }
@@ -410,9 +477,13 @@ public class LevelControl : MonoBehaviour
     {
         // Kiểm tra có stickman đang chờ không
         bool hasWaitingStickman = false;
-        foreach (var doorIn in LevelControl.Instance.listDoorin)
+
+        // Vòng lặp for thứ nhất
+        for (int i = 0; i < LevelControl.Instance.listDoorin.Count; i++)
         {
-            if (doorIn.listStickman.Count > 0)
+            
+
+            if (LevelControl.Instance.listDoorin[i].listStickman.Count > 0)
             {
                 hasWaitingStickman = true;
                 break;
@@ -424,28 +495,31 @@ public class LevelControl : MonoBehaviour
             return false;
         }
 
-        foreach (var doorIn in LevelControl.Instance.listDoorin)
+        // Vòng lặp for thứ hai
+        for (int i = 0; i < LevelControl.Instance.listDoorin.Count; i++)
         {
-            if (doorIn.listStickman.Count > 0)
-            {
+            
 
-                if (doorIn.HasAnyValidDirection()) 
+            if (LevelControl.Instance.listDoorin.Count > 0)
+            {
+              
+                if (LevelControl.Instance.listDoorin[i].HasAnyValidDirection())
                 {
-                    return false; 
+                    return false;
                 }
             }
         }
 
+        
         return true;
     }
 
     public Vector2Int GetNearestCell(Vector3 worldPos)
     {
-        // Tọa độ bắt đầu ở góc trên trái (nếu tâm lưới là (0,0))
         float halfWidth = LevelControl.Instance.width / 2f;
         float halfHeight = LevelControl.Instance.height / 2f;
 
-        // Lấy vị trí tương đối trong grid
+
         float localX = worldPos.x + halfWidth - 0.5f;
         float localZ = halfHeight - worldPos.z - 0.5f;
 
@@ -470,11 +544,11 @@ public class LevelControl : MonoBehaviour
 
     public bool IsCellFree(Vector2Int cell)
     {
-       
+
         if (cell.x < 0 || cell.y < 0 || cell.x >= LevelControl.Instance.height || cell.y >= LevelControl.Instance.width)
             return false;
 
-        
+
         int index = LevelControl.Instance.GridCell[cell.x, cell.y];
         if (index < 0 || index >= LevelControl.Instance.listCell.Count)
             return false;
@@ -482,13 +556,13 @@ public class LevelControl : MonoBehaviour
         CellControl cellControl = LevelControl.Instance.listCell[index];
         if (cellControl == null)
             return false;
- 
+
         return cellControl.CanWalk && !LevelControl.Instance.StickManOccupied[cell.x, cell.y];
     }
     public static event Action<ColorType, DoorOutControl> OnRequestStickman;
     public static event Action<StickManControl, DoorOutControl> OnSendStickman;
 
-   
+
     public static void RaiseRequestStickman(ColorType colorType, DoorOutControl door)
     {
         OnRequestStickman?.Invoke(colorType, door);
@@ -524,7 +598,7 @@ public class LevelControl : MonoBehaviour
                 var door = listDoorout[d];
                 if (!door.gameObject.activeInHierarchy) continue;
 
-                int slotCount = door.GetSlot(); 
+                int slotCount = door.GetSlot();
 
 
                 if (door.listStickMan.Count >= slotCount) continue;
@@ -533,7 +607,7 @@ public class LevelControl : MonoBehaviour
                 {
                     var stick = eligibleStickmen[s];
 
-   
+
                     if (sentThisRound.Contains(stick)) continue;
 
                     if (door.GetColor() == stick.GetColor())
@@ -544,7 +618,7 @@ public class LevelControl : MonoBehaviour
 
                         if (door.listStickMan.Count >= slotCount)
                         {
-                            break; 
+                            break;
                         }
                     }
                 }
@@ -556,7 +630,7 @@ public class LevelControl : MonoBehaviour
             for (int w = 0; w < listWait.Count; w++)
             {
                 var waitCell = listWait[w];
-                
+
                 for (int i = waitCell.listStickMan.Count - 1; i >= 0; i--)
                 {
                     var stick = waitCell.listStickMan[i];
@@ -578,17 +652,18 @@ public class LevelControl : MonoBehaviour
 
 
 
-    // Trong LevelControl
-    private bool isMovingDoors = false;
+    public bool isMovingDoors = false;
+
 
     public void MovePos()
     {
         if (!LevelControl.Instance.GamePlaying) return;
         if (LevelControl.Instance.PeningGame) return;
         if (!GameControl.Instance.isGamePlay) return;
-        if (isMovingDoors) return;
+        //if (isMovingDoors) return;
         if (heightDoorOut <= 1) return;
         StartCoroutine(MovePosCoroutine());
+        
     }
 
     private IEnumerator MovePosCoroutine()
@@ -600,7 +675,6 @@ public class LevelControl : MonoBehaviour
             List<DoorOutControl> doorsToMove = new List<DoorOutControl>();
             List<Vector3> targets = new List<Vector3>();
 
-            // Tính toán vị trí mới cho cả cột trước
             for (int row = 0; row < heightDoorOut; row++)
             {
                 var door = GridDoorOut[row, col];
@@ -619,7 +693,7 @@ public class LevelControl : MonoBehaviour
 
                 if (emptyCount > 0)
                 {
-                    Vector3 target = door.transform.localPosition - Vector3.forward * 4f * emptyCount;  // Dùng forward (Z)
+                    Vector3 target = door.transform.localPosition - Vector3.forward * 4f * emptyCount;
 
                     int newRow = row - emptyCount;
 
@@ -636,7 +710,6 @@ public class LevelControl : MonoBehaviour
                 }
             }
 
-            // Di chuyển đồng thời các door trong cột
             if (doorsToMove.Count > 0)
             {
                 bool allComplete = false;
@@ -647,24 +720,70 @@ public class LevelControl : MonoBehaviour
                     var door = doorsToMove[k];
                     var target = targets[k];
 
-                    door.transform.DOLocalMove(target, 0.25f).SetEase(Ease.Linear).OnComplete(() =>
+                    door.transform.DOLocalMove(target, 0.2f).SetEase(Ease.Linear).OnComplete(() =>
                     {
-                        door.RequestStickman();
                         completedCount++;
                         if (completedCount >= doorsToMove.Count)
+                        {
+                            SoundManager.Instance.PlayFx(2);
                             allComplete = true;
+                        }
+
+                            
                     });
                 }
 
                 yield return new WaitUntil(() => allComplete);
             }
 
-            yield return null; // next col
+            yield return null;
         }
-
+        yield return StartCoroutine(AutoRequestUntilMismatch());
         isMovingDoors = false;
     }
 
+    private IEnumerator AutoRequestUntilMismatch()
+    {
+        bool anySent = true;
+        int loopCount = 0;
+
+        while (anySent && loopCount < 30)
+        {
+            anySent = false;
+            loopCount++;
+
+            for (int col = 0; col < widthDoorOut; col++)
+            {
+                var door = GridDoorOut[0, col];
+                if (!door.gameObject.activeInHierarchy)
+                    continue;
+
+                bool hasSameColor = false;
+
+                foreach (var wait in listWait)
+                {
+                    foreach (var stick in wait.listStickMan)
+                    {
+                        if (!wait.isDropping && stick.isWait && stick.GetColor() == door.GetColor())
+                        {
+                            hasSameColor = true;
+                            break;
+                        }
+                    }
+                    if (hasSameColor) break;
+                }
+
+                if (hasSameColor && !door.IsFull())
+                {
+                    door.RequestStickman();
+                    anySent = true;
+                }
+            }
+
+            if (anySent)
+                yield return new WaitForSeconds(0.5f);
+        }
+    }
 
 
     public void UseWait()
@@ -672,94 +791,149 @@ public class LevelControl : MonoBehaviour
         PoolingGame.Instance.WaitBooster(trfWait);
     }
 
+
+    public void ChangerColorSuck()
+    {
+        for (int i = 0; i < listCell.Count; i++)
+        {
+            listCell[i].ChangeColor();
+        }
+        for (int i = 0; i < listStickMan.Count; i++)
+        {
+            listStickMan[i].ChangeColor();
+        }
+        for (int i = 0; i < listDoorin.Count; i++)
+        {
+            listDoorin[i].ChangeColorCell();
+        }
+        if (listTurnned.Count > 0)
+        {
+            for (int i = 0; i < listTurnned.Count; i++)
+            {
+                listTurnned[i].ChangeColor();
+            }
+        }
+    }
+
+    public void ResetColorSuck()
+    {
+        for (int i = 0; i < listCell.Count; i++)
+        {
+            listCell[i].ResetColor();
+        }
+        for (int i = 0; i < listStickMan.Count; i++)
+        {
+            if(listStickMan[i].stickManType != StickManType.Hidden)
+                listStickMan[i].ResetColor();
+        }
+        for (int i = 0; i < listDoorin.Count; i++)
+        {
+            listDoorin[i].ResetColorCell();
+        }
+        if (listTurnned.Count > 0)
+        {
+            for (int i = 0; i < listTurnned.Count; i++)
+            {
+                listTurnned[i].ResetColor();
+            }
+        }
+    }
     public void UseSuck(DoorInControl doorIn)
     {
+        UIControl.Instance.tut = false;
         Vector2Int doorCell = GetNearestCell(doorIn.transform.localPosition);
         Vector3 doorPosition = doorIn.transform.localPosition;
 
-        int range = 4; // 8x8
+        int range = 4; // vùng 8x8
         int startX = Mathf.Max(0, doorCell.x - range);
         int endX = Mathf.Min(height, doorCell.x + range);
         int startY = Mathf.Max(0, doorCell.y - range);
         int endY = Mathf.Min(width, doorCell.y + range);
 
-        // Sử dụng dictionary để tra cứu nhanh stickman theo vị trí
         Dictionary<Vector2Int, StickManControl> stickManByCell = new Dictionary<Vector2Int, StickManControl>();
         for (int s = 0; s < listStickMan.Count; s++)
         {
             var stick = listStickMan[s];
-            if (stick.gameObject.activeInHierarchy)
-            {
-                Vector2Int stickCell = GetNearestCell(stick.transform.localPosition);
-                stickManByCell[stickCell] = stick;
-            }
+            if (!stick.gameObject.activeInHierarchy) continue;
+            if (stick.stickManType == StickManType.Hidden || stick.stickManType == StickManType.Frozen || stick.GetIsInTurnned()) continue;
+
+            Vector2Int stickCell = GetNearestCell(stick.transform.localPosition);
+            stickManByCell[stickCell] = stick;
         }
 
-        // Duyệt qua các ô trong phạm vi
         for (int i = startX; i < endX; i++)
         {
             for (int j = startY; j < endY; j++)
             {
-                if (StickManOccupied[i, j])
+                if (!StickManOccupied[i, j]) continue;
+
+                Vector2Int cellPos = new Vector2Int(i, j);
+                if (stickManByCell.TryGetValue(cellPos, out StickManControl stick))
                 {
-                    Vector2Int cellPos = new Vector2Int(i, j);
-                    if (stickManByCell.TryGetValue(cellPos, out StickManControl stick))
+                    stick.SetStickManCell(cellPos, false);
+                    stick.isSucking = true;
+                    doorIn.AddStickMan(stick);
+                    stick.anim.SetTrigger("Run");
+
+                    Transform stickTransform = stick.transform;
+                    Vector3 startPos = stickTransform.localPosition;
+
+                    Vector3 direction = doorPosition - startPos;
+                    Vector3 normalizedDirection = direction.normalized;
+
+                    float stopDistance = 2f; 
+                    Vector3 stopPoint = doorPosition - (normalizedDirection * stopDistance);
+
+  
+                    Vector3 midPoint = (startPos + stopPoint) / 2f + Vector3.up * 15f;
+
+                    Sequence moveSequence = DOTween.Sequence();
+
+                    if (LevelControl.Instance.isFrozen)
                     {
-                        stick.SetStickManCell(cellPos, false);
-                        doorIn.AddStickMan(stick);
-                        stick.anim.SetTrigger("Run");
-                        Transform stickTransform = stick.transform;
-
-                        Vector3 startPos = stickTransform.localPosition;
-
-                        Vector3 direction = doorPosition - startPos;
-
-                        float stopDistance = 1.5f;
-                        Vector3 normalizedDirection = direction.normalized;
-                        Vector3 stopPoint = doorPosition - (normalizedDirection * stopDistance);
-
-                        Vector3 midPoint = (stopPoint + doorPosition) / 2f;
-                        midPoint.z += 2.5f; 
-                        Vector3 perpendicular = Vector3.Cross(direction.normalized, Vector3.up);
-                        midPoint += perpendicular * 0.5f; 
-                        Vector3[] path = new Vector3[] { stopPoint, midPoint, doorPosition - Vector3.up*5 };
-
-                        Sequence sq = DOTween.Sequence();
-
-                        stick.anim.SetTrigger("Run");
-                        
-                        sq.Append(
-                            stickTransform.DOLocalMove(stopPoint, 0.3f)
-                                .SetEase(Ease.InOutSine)
-                        );
-
-                        sq.Insert(0.1f,
-                            stickTransform.DOLocalPath(path, 0.7f, PathType.CatmullRom)
-                                .SetEase(Ease.InOutQuad)
-                        );
-                        
-
-                        sq.InsertCallback(0.1f, () =>
-                        {
-                            stick.anim.SetTrigger("Jump");
-                        });
-                        
-                        sq.OnComplete(() =>
-                        {
-                            PushBoosterSuck(doorIn);
-
-
-                        });
-
-                        
+                        LevelControl.Instance.BreakFrozen();
                     }
+                    moveSequence.Append(
+                        stickTransform.DOLocalMove(stopPoint, 0.25f)
+                            .SetEase(Ease.InOutSine)
+                    );
+
+                   
+                    moveSequence.AppendCallback(() =>
+                    {
+                        stickTransform.localPosition = stopPoint;
+                        stick.anim.SetTrigger("Jump");
+                    });
+
+                 
+                    float jumpTime = 0.5f;
+                    Vector3 jumpStart = stopPoint;
+                    Vector3 jumpEnd = doorPosition - Vector3.up * 5f;
+
+                    moveSequence.Append(
+                        DOVirtual.Float(0, 1, jumpTime, t =>
+                        {
+                            Vector3 a = Vector3.Lerp(jumpStart, midPoint, t);
+                            Vector3 b = Vector3.Lerp(midPoint, jumpEnd, t);
+                            stickTransform.localPosition = Vector3.Lerp(a, b, t);
+                        })
+                        .SetEase(Ease.OutQuad)
+                    );
+
+
+                    moveSequence.OnComplete(() =>
+                    {
+                        PushBoosterSuck(doorIn);
+                        CheckAllHiddenStickmen();
+                    });
                 }
             }
         }
     }
+
     public void PushBoosterSuck(DoorInControl doorIn)
     {
-        
+
         Dictionary<ColorType, List<DoorOutControl>> doorsByColor = new Dictionary<ColorType, List<DoorOutControl>>();
         for (int i = 0; i < listDoorout.Count; i++)
         {
@@ -790,7 +964,7 @@ public class LevelControl : MonoBehaviour
 
         List<ColorType> colors = new List<ColorType>(sticksByColor.Keys);
 
-       
+
         for (int c = 0; c < colors.Count; c++)
         {
             if (!doorsByColor.ContainsKey(colors[c])) continue;
@@ -799,12 +973,12 @@ public class LevelControl : MonoBehaviour
             List<DoorOutControl> doors = doorsByColor[colors[c]];
             int currentDoorIndex = 0;
 
-            
+
             for (int i = 0; i < sticks.Count; i++)
             {
                 while (currentDoorIndex < doors.Count)
                 {
-                    
+
                     if (doors[currentDoorIndex].listStickMan.Contains(sticks[i]))
                     {
                         break;
@@ -826,22 +1000,74 @@ public class LevelControl : MonoBehaviour
                 }
             }
         }
-
+        UIControl.Instance.stateTut = false;
         List<DoorOutControl> doorList = new List<DoorOutControl>(activatedDoors);
         for (int i = 0; i < doorList.Count; i++)
         {
             doorList[i].PushContron();
         }
-        
-            doorIn.listStickman.Clear();
-        
+
+        doorIn.listStickman.Clear();
+
+    }
+
+    public void ChangeColorUFO()
+    {
+        for (int i = 0; i < listCell.Count; i++)
+        {
+            if (listCell[i].cellType != CellType.StickMan)
+            {
+                listCell[i].ChangeColor();
+            }
+        }
+        for (int i = 0; i < listDoorin.Count; i++)
+        {
+
+           listDoorin[i].ChangeColor();
+            listDoorin[i].ChangeColorCell();
+
+        }
+        if (listTurnned.Count > 0)
+        {
+            for(int i = 0;i < listTurnned.Count; i++)
+            {
+                listTurnned[i].ChangeColor();
+            }
+        }
+    }
+
+    public void ResetColorUFO()
+    {
+        for (int i = 0; i < listCell.Count; i++)
+        {
+            if (listCell[i].cellType != CellType.StickMan)
+            {
+                listCell[i].ResetColor();
+            }
+        }
+        for (int i = 0; i < listDoorin.Count; i++)
+        {
+
+            listDoorin[i].ResetColor();
+            listDoorin[i].ResetColorCell();
+
+        }
+        if (listTurnned.Count > 0)
+        {
+            for (int i = 0; i < listTurnned.Count; i++)
+            {
+                listTurnned[i].ResetColor();
+            }
+        }
     }
 
     [SerializeField] private GameObject UFOBooster;
 
     public void UseUFO(StickManControl stickMan)
     {
+        UIControl.Instance.tut = false;
         UFOBooster.gameObject.SetActive(true);
+
         PeningGame = true;
         GamePlaying = false;
         GameControl.Instance.isGamePlay = false;
@@ -862,7 +1088,6 @@ public class LevelControl : MonoBehaviour
             new Vector2Int(0, -1)
             };
 
-            // Bắt đầu từ stickMan trung tâm
             queue.Enqueue(stickMan);
             connectedSticks.Add(stickMan);
 
@@ -871,19 +1096,18 @@ public class LevelControl : MonoBehaviour
                 StickManControl current = queue.Dequeue();
                 Vector2Int currentCell = current.currentCell;
 
-                // Duyệt 4 hướng
                 for (int d = 0; d < directions.Length; d++)
                 {
                     Vector2Int checkCell = currentCell + directions[d];
 
-                    // Tìm stick khác ở vị trí này
                     for (int i = 0; i < listStickMan.Count; i++)
                     {
                         StickManControl other = listStickMan[i];
+                        
                         if (!other.gameObject.activeInHierarchy) continue;
                         if (other.GetColor() != targetColor) continue;
                         if (other == current) continue;
-
+                        if (other.stickManType == StickManType.Hidden || other.stickManType == StickManType.Frozen || other.GetIsInTurnned()) continue;
                         if (other.currentCell == checkCell && !connectedSticks.Contains(other))
                         {
                             connectedSticks.Add(other);
@@ -893,13 +1117,11 @@ public class LevelControl : MonoBehaviour
                 }
             }
 
-            // ✅ GIẢI PHÓNG CELL trước khi di chuyển
             for (int i = 0; i < connectedSticks.Count; i++)
             {
                 StickManControl stick = connectedSticks[i];
                 Vector2Int stickCell = stick.currentCell;
 
-                // Giải phóng cell (tương tự UseSuck)
                 stick.SetStickManCell(stickCell, false);
             }
 
@@ -907,11 +1129,15 @@ public class LevelControl : MonoBehaviour
 
             for (int i = 0; i < connectedSticks.Count; i++)
             {
+                if (LevelControl.Instance.isFrozen)
+                {
+                    LevelControl.Instance.BreakFrozen();
+                }
                 connectedSticks[i].transform.SetParent(UFOBooster.transform);
                 sq.Join(connectedSticks[i].transform.DOMove(Vector3.zero + Vector3.up * 5, 0.5f).SetEase(Ease.InOutSine));
                 sq.Join(connectedSticks[i].transform.DOScale(Vector3.zero, 1f).SetEase(Ease.InOutSine));
             }
-
+            SoundManager.Instance.PlayFx(3);
             sq.OnComplete(() =>
             {
                 UFOBooster.transform.DOMove(new Vector3(0, 5, 14.5f), 0.8f).SetEase(Ease.InOutSine).OnComplete(() =>
@@ -926,7 +1152,6 @@ public class LevelControl : MonoBehaviour
     {
         if (stickman.Count == 0) return;
 
-        // --- Gom các cửa ra theo màu ---
         Dictionary<ColorType, List<DoorOutControl>> doorColor = new Dictionary<ColorType, List<DoorOutControl>>();
         for (int i = 0; i < listDoorout.Count; i++)
         {
@@ -942,13 +1167,12 @@ public class LevelControl : MonoBehaviour
             doors.Add(door);
         }
 
-        // --- Gom stickman theo màu ---
         Dictionary<ColorType, List<StickManControl>> stickColor = new Dictionary<ColorType, List<StickManControl>>();
         for (int i = 0; i < stickman.Count; i++)
         {
             var stick = stickman[i];
-            
-            if (!stick.gameObject.activeInHierarchy) continue;
+
+            //if (!stick.gameObject.activeInHierarchy) continue;
 
             ColorType color = stick.GetColor();
             if (!stickColor.TryGetValue(color, out var sticks))
@@ -959,7 +1183,6 @@ public class LevelControl : MonoBehaviour
             sticks.Add(stick);
         }
 
-        // --- Gán stick vào cửa cùng màu ---
         HashSet<DoorOutControl> activatedDoors = new HashSet<DoorOutControl>();
 
         foreach (var kvp in stickColor)
@@ -974,9 +1197,10 @@ public class LevelControl : MonoBehaviour
             for (int s = 0; s < sticks.Count; s++)
             {
                 var stick = sticks[s];
+                stick.isUseUFO = true;
                 if (!stick.gameObject.activeInHierarchy) continue;
 
-                // 🔍 Tìm cửa cùng màu chưa đầy
+                //  Tìm cửa cùng màu chưa đầy
                 DoorOutControl targetDoor = null;
                 int tries = 0;
 
@@ -998,7 +1222,11 @@ public class LevelControl : MonoBehaviour
                 activatedDoors.Add(targetDoor);
             }
         }
-
+        GameControl.Instance.isGamePlay = true;
+        PeningGame = false;
+        GamePlaying = true;
+        UIControl.Instance.stateTut = false;
+        UIControl.Instance.useTutorialUFO = false;
         foreach (var door in activatedDoors)
         {
             if (!door.gameObject.activeInHierarchy) continue;
@@ -1006,9 +1234,8 @@ public class LevelControl : MonoBehaviour
             List<StickManControl> list = door.listStickMan;
             Vector3 basePos = door.transform.position;
 
-            // Tạo sequence tổng cho từng cửa
             Sequence doorSequence = DOTween.Sequence();
-
+           
             for (int j = 0; j < list.Count; j++)
             {
                 var stick = list[j];
@@ -1016,17 +1243,12 @@ public class LevelControl : MonoBehaviour
 
                 stick.isMoving = true;
 
-                // Thêm độ lệch nhẹ để các stick không chồng lên nhau
-                Vector3 targetPos = basePos + new Vector3(
-                    Module.EasyRandom(-0.5f, 0.5f),
-                    0,
-                    Module.EasyRandom(-0.5f, 0.5f)
-                );
-
-                // Tạo sequence riêng cho từng stick
+                Vector3 targetPos = basePos;
+                CheckAllHiddenStickmen();
+               
                 doorSequence.AppendCallback(() =>
                 {
-                    stick.transform.DOScale(Vector3.one*0.5f, 0.2f).SetEase(Ease.InOutSine);
+                    stick.transform.DOScale(Vector3.one * 0.5f, 0.2f).SetEase(Ease.InOutSine);
                     stick.transform.DOMove(targetPos, 0.5f)
                         .SetEase(Ease.InOutSine)
                         .OnComplete(() =>
@@ -1034,20 +1256,20 @@ public class LevelControl : MonoBehaviour
                             stick.isMoving = false;
                             stick.gameObject.SetActive(false);
 
-                            
+                           
                         });
                 });
 
-                // Delay giữa các stick (vd: 0.15s mỗi con)
+
                 doorSequence.AppendInterval(0.1f);
             }
+            
             doorSequence.AppendInterval(1.5f);
             doorSequence.OnComplete(() =>
             {
-                UFOBooster.transform.DOMove(new Vector3(-17f, UFOBooster.transform.localPosition.y, UFOBooster.transform.localPosition.z),0.5f);
-                PeningGame = false;
-                GamePlaying = true;
-                GameControl.Instance.isGamePlay = true;
+                UFOBooster.transform.DOMove(new Vector3(-17f, UFOBooster.transform.localPosition.y, UFOBooster.transform.localPosition.z), 0.5f);
+                
+                
                 if (door.listStickMan.Count >= door.GetSlot())
                 {
                     door.OnHide();
@@ -1060,12 +1282,108 @@ public class LevelControl : MonoBehaviour
             });
         }
 
-
-
-        // --- Dọn danh sách ---
         stickman.Clear();
     }
 
+
+    //Feature
+
+    public void CheckAllHiddenStickmen()
+    {
+        for (int i = 0; i < listStickMan.Count; i++) {
+            if (listStickMan[i].IsHidden())
+            {
+                listStickMan[i].TryRevealIfPathClear();
+            }
+        }
+        /*foreach (var stick in listStickMan)
+        {
+            if (stick.IsHidden())
+            {
+                stick.TryRevealIfPathClear();
+            }
+        }*/
+    }
+    public bool isTurnned;
+    public void CheckPoolTurnned()
+    {
+        for (int i = 0; i < listTurnned.Count; i++)
+        {
+            listTurnned[i].CheckSpawnStickMan();
+        }
+    }
+
+    public bool isFrozen;
+    private bool isSoundPlaying = false;
+
+    public void BreakFrozen()
+    {
+        if (!isSoundPlaying)
+        {
+            isSoundPlaying = true;
+            SoundManager.Instance.PlayFx(4);
+
+            StartCoroutine(ResetSoundFlag(0.5f)); 
+        }
+
+        for (int i = 0; i < listFrozen.Count; i++)
+        {
+            listFrozen[i].ReduceSlot();
+        }
+    }
+
+    private IEnumerator ResetSoundFlag(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        isSoundPlaying = false;
+    }
+
+
+    public void CheckKey(DoorInControl doorIn)
+    {
+        StartCoroutine(IECheckKey(doorIn));
+    }
+
+    public IEnumerator IECheckKey(DoorInControl doorIn)
+    {
+        Sequence sq = DOTween.Sequence();
+
+        if (doorIn.doorType == DoorType.Key)
+        {
+            for (int i = 0; i < listDoorin.Count; i++)
+            {
+                if (doorIn != listDoorin[i] && doorIn.GetID() == listDoorin[i].GetID() && doorIn.GetID() != 0)
+                {
+                   
+                    doorIn.trfKey.SetParent(listDoorin[i].transform);
+                    yield return new WaitForSeconds(2.5f);
+
+                    // --- Phần đầu giữ nguyên ---
+                    sq.Append(doorIn.trfKey.DOLocalMove(doorIn.trfKey.transform.localPosition+Vector3.up, 0.5f).SetEase(Ease.OutQuad));
+                    
+                    sq.Append(doorIn.trfKey.DOLocalMove(listDoorin[i].trfLock.localPosition - Vector3.forward * 1, 0.65f).SetEase(Ease.OutQuad));
+                    sq.Append(doorIn.trfKey.DORotate(Vector3.zero, 0.6f).SetEase(Ease.InQuad));
+                    sq.Join(doorIn.trfKey.DORotate(new Vector3(0, 90, 0),0.6f).SetEase(Ease.InQuad));
+                    sq.Append(listDoorin[i].trfLock.DOLocalMove(listDoorin[i].trfLock.transform.localPosition+Vector3.up, 0.5f).SetEase(Ease.InQuad));
+                    sq.Join(listDoorin[i].trfLock.DORotate(new Vector3(-90, 0, 0), 0.6f).SetEase(Ease.InQuad));
+                    
+
+                    // --- Di chuyển đến gần ổ khóa ---
+                    yield return doorIn.trfKey.DOLocalMove(listDoorin[i].trfLock.localPosition - Vector3.forward * 1,0.6f)
+                        .SetEase(Ease.OutQuad)
+                        .WaitForCompletion();
+
+                    // --- Khi tới gần ổ khóa mới chạy 2 đoạn này ---
+                    sq.Append(doorIn.trfKey.DOLocalMove(listDoorin[i].trfLock.localPosition + Vector3.up * 0.5f - Vector3.forward*0.7f, 0.5f).SetEase(Ease.OutQuad));
+                    yield return doorIn.trfKey.DORotate(new Vector3(90, 90, 0), 0.5f).SetEase(Ease.InQuad).WaitForCompletion();
+
+                    sq.Append(doorIn.trfKey.DOLocalMoveY(-10, 0.5f).SetEase(Ease.OutQuad));
+                    sq.Join(listDoorin[i].trfLock.DOLocalMoveY(-10, 0.5f).SetEase(Ease.OutQuad));
+                    listDoorin[i].SetDoorType(DoorType.Normal);
+                }
+            }
+        }
+    }
 
 }
 

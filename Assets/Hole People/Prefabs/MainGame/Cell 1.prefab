@@ -49,6 +49,9 @@ MonoBehaviour:
   j: 0
   cellType: 0
   gridPos: {x: 0, y: 0}
+  render: {fileID: 2410891828735470983}
+  matBlack: {fileID: 2100000, guid: 37cc6187caa70eb428472a37e9a3c354, type: 2}
+  original: {fileID: 2100000, guid: 63dd6ca9bbf1c6a40b79f8afe86a368f, type: 2}
 --- !u!1 &1416864438685364447
 GameObject:
   m_ObjectHideFlags: 0

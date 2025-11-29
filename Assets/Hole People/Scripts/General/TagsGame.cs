@@ -4,9 +4,11 @@ public static class TagsGame
 {
     public const string Localize = "Localize";
 
-    public const string CountWait = "CountWait";
-    public const string CountSuck = "CountSuck";
-    public const string CountUFO = "CountUFO";
+    public const string ShowBoosterWait = "ShowBoosterWait";
+    public const string ShowBoosterSuck = "ShowBoosterSuck";
+    public const string ShowBoosterUFO = "ShowBoosterUFO";
+
+    public const string LastTime = "LastHeartTime";
 
     
 }

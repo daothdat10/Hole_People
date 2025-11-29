@@ -1,3 +1,4 @@
+﻿using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -19,7 +20,8 @@ public class GridData
     public List<StickManData> listStickMan;
     public List<WallData> listWall;
     public List<WaitData> listWait;
-
+    public List<TurnnedData> listTurnned;
+    public List<FrozenData> listFrozen;
 }
 
 [System.Serializable]
@@ -42,7 +44,7 @@ public class DoorOutGridData
     
     public float posX, posY, posZ;
     public ColorType colorType; 
-    public DoorType doorType;
+   
     public SlotType slotType;
 }
 
@@ -53,26 +55,85 @@ public class DoorInGridData
     public ColorType colorType;
     public DoorType doorType;
     public SlotType slotType;
+
+    // Thêm attribute để chỉ serialize khi doorType = Key
+    [ShowIf("doorType", DoorType.Key)]
+    public KeyData key;
+
+    // Chỉ serialize khi doorType = Lock
+    [ShowIf("doorType", DoorType.Lock)]
+    public LockData lockKey;
+
+    // Hàm kiểm tra trước khi serialize (nếu dùng Json)
+    public bool ShouldSerializekey()
+    {
+        return doorType == DoorType.Key;
+    }
+
+    public bool ShouldSerializelockKey()
+    {
+        return doorType == DoorType.Lock;
+    }
 }
 
 [System.Serializable]
 public class StickManData
 {
-    public float posX,posY,posZ;
+    public float posX, posY, posZ;
+    public float rotX, rotY, rotZ;
     public ColorType colorType;
+    public StickManType stickmanType;
+    public bool isTurnned;
+    public SlotFrozen slotFrozen;
+
 }
+
+[System.Serializable]
+public class FrozenData
+{
+    public float posX,posY,posZ;
+    public SlotFrozen slotFrozen;
+}
+
+
 [System.Serializable]
 public class WallData {
     public float posX,posY,posZ;
 }
+
+[System.Serializable]
+public class TurnnedData { 
+    public float posX,posY,posZ;
+    public float rotX,rotY,rotZ;
+    public List<StickManData> listStickTurnned = new List<StickManData>();
+}
+
+
 [System.Serializable]
 public enum CellType { 
     Cell,
     Door,
+    Turnned,
     Wall,
     StickMan
 }
+[System.Serializable]
+public class KeyData
+{
 
+    public ColorType keyColor;
+
+    public int keyID;
+
+}
+
+[System.Serializable]
+public class LockData
+{
+
+    public int ID;
+
+}
 
 public enum ColorType
 {
@@ -99,12 +160,27 @@ public enum FeatureType
 
 public enum DoorType
 {
-    InGrid,
-    OutGrid
+    Normal,
+    Key,
+    Lock
 }
+
 
 public enum SlotType
 {
     Slot16,
     Slot32
+}
+
+public enum SlotFrozen{
+    Slot30,
+    Slot60,
+    Slot90,
+}
+
+public enum StickManType
+{
+    Normal,
+    Hidden,
+    Frozen
 }

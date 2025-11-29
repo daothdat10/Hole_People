@@ -17,44 +17,49 @@ public class DoorOutControl : MonoBehaviour
     public bool isPush;
     
     private int slot;
-   private int slotTxt;
+    private int slotTxt;
     [SerializeField] private TextMeshPro txtNum;
     public bool isDropping;
-    // Trong DoorOutControl.cs
+   
     public void CallStart(DoorOutGridData data, int i, int j)
     {
+        Init(i, j);
         listStickMan.Clear();
-        previousStickmanCount = 0; // ✅ THÊM DÒNG NÀY
-        trfUFO.gameObject.SetActive(false);
+        //decreaseQueue.Clear();
+        previousStickmanCount = 0; 
+        trfUFO.transform.localScale = Vector3.zero;
         colorType = data.colorType;
-        doorType = data.doorType;
+       
         slotType = data.slotType;
         slot = InitSlot();
-        slotTxt = slot;
-        txtNum.text = string.Concat(slot);
+        DOTween.Kill(txtNum);
+        slotTxt = InitSlot();
+        txtNum.text = slotTxt.ToString();
+
         isPush = false;
-        isDropping = false; // ✅ THÊM DÒNG NÀY
+        isDropping = false;
+        //isDecreasing=false;
         render.material = GameManager.Instance.listColor[(int)colorType];
         renderHole.material = GameManager.Instance.listColorHole[(int)colorType];
-        Init(i, j);
+        
     }
 
-    private Queue<int> decreaseQueue = new Queue<int>();
-    private bool isDecreasing = false;
+   /* private Queue<int> decreaseQueue = new Queue<int>();
+    private bool isDecreasing = false;*/
 
     public void UpDateTxtNum()
     {
         int startValue = slotTxt;
         int endValue = slotTxt - 1;
         slotTxt = endValue;
-
-        decreaseQueue.Enqueue(1);
+        txtNum.text = string.Concat( slotTxt);
+       /* decreaseQueue.Enqueue(1);
 
         if (!isDecreasing)
-            StartCoroutine(ProcessDecreaseQueue());
+            StartCoroutine(ProcessDecreaseQueue());*/
     }
 
-    private IEnumerator ProcessDecreaseQueue()
+   /* private IEnumerator ProcessDecreaseQueue()
     {
         isDecreasing = true;
 
@@ -68,14 +73,15 @@ public class DoorOutControl : MonoBehaviour
             DOVirtual.Int(startValue, endValue, 0.25f, value =>
             {
                 txtNum.text = value.ToString();
-            });
+            }).SetTarget(txtNum);
+
 
             yield return new WaitForSeconds(0.15f);
         }
 
         isDecreasing = false;
     }
-
+*/
 
 
     public void Init(int _i, int _j)
@@ -120,6 +126,7 @@ public class DoorOutControl : MonoBehaviour
         UpDateTxtNum();
         
         listStickMan.Add(stickman);
+
         if (listStickMan.Count >= slot)
         {
             return;
@@ -142,19 +149,21 @@ public class DoorOutControl : MonoBehaviour
         StartCoroutine(DropBatchRoutine());
     }
 
-    private int previousStickmanCount = 0; // Thêm biến này vào class
+    private int previousStickmanCount = 0;
+    public bool hasDropped = false;
 
     private IEnumerator DropBatchRoutine()
     {
-        // Chỉ lấy những stickman MỚI được thêm vào
+        isDropping = true;
+        transform.DOScale(Vector3.one * 1.1f, 0.25f).SetEase(Ease.OutBounce);
         List<StickManControl> newStickmen = new List<StickManControl>();
+
         for (int i = previousStickmanCount; i < listStickMan.Count; i++)
         {
-            if (listStickMan[i].gameObject.activeInHierarchy)
+            if (listStickMan[i].gameObject.activeInHierarchy && !newStickmen.Contains(listStickMan[i]))
                 newStickmen.Add(listStickMan[i]);
         }
 
-        // Cập nhật số lượng hiện tại
         previousStickmanCount = listStickMan.Count;
 
         if (newStickmen.Count == 0)
@@ -163,65 +172,68 @@ public class DoorOutControl : MonoBehaviour
             yield break;
         }
 
-        int index = 0;
-        while (index < newStickmen.Count)
+        foreach (var stick in newStickmen)
         {
-            int remainingCount = newStickmen.Count - index;
-            int randomBatch = Module.EasyRandom(1, 7);
-            int batchCount = Mathf.Min(randomBatch, remainingCount);
+            if (!stick.gameObject.activeInHierarchy) continue;
 
-            Sequence dropSeq = DOTween.Sequence();
 
-            for (int i = 0; i < batchCount; i++)
+            /* if (stick.transform.localScale.sqrMagnitude > 0.001f)
+                 continue;*/
+
+            stick.transform.SetParent(this.transform);
+
+            Vector3 startOffset = new Vector3(
+                Module.EasyRandom(-0.25f, 0.25f),
+                -1f,
+                Module.EasyRandom(-0.1f, 0.15f)
+            );
+            stick.transform.localPosition = trfUFO.localPosition + startOffset;
+
+            Vector3 endOffset = new Vector3(
+                Module.EasyRandom(-0.5f, 0.5f),
+                Module.EasyRandom(-8f, -12f),
+                Module.EasyRandom(-0.1f, 0.25f)
+            );
+
+            // Drop từng stickman riêng
+            stick.transform
+                .DOLocalMove(trfUFO.localPosition + endOffset, 0.35f)
+                .SetEase(Ease.OutQuad)
+                .OnComplete(() =>
+                {
+                    stick.On = false;
+                    stick.gameObject.SetActive(false);
+
+                });
+            SoundManager.Instance.PlayFx(5);
+            stick.transform.DOScale(Vector3.one, 0.1f).SetEase(Ease.OutSine);
+
+            yield return new WaitForSeconds(0.05f);
+        }
+        transform.DOScale(Vector3.one, 0.25f).SetEase(Ease.InBounce);
+        
+
+        bool hasUndropped = false;
+        for (int i = 0; i < listStickMan.Count; i++)
+        {
+            
+            if (listStickMan[i].isPushDoorOut && listStickMan[i].gameObject.activeInHierarchy && listStickMan[i].isOutCell)
             {
-                int currentIndex = index + i;
-                if (currentIndex >= newStickmen.Count) break;
 
-                StickManControl stick = newStickmen[currentIndex];
-                if (stick == null) continue;
-
-                stick.gameObject.SetActive(true);
-                stick.transform.SetParent(this.transform);
-
-                Vector3 startOffset = new Vector3(
-                    Module.EasyRandom(-0.25f, 0.25f),
-                    -1f,
-                    Module.EasyRandom(-0.1f, 0.15f)
-                );
-                stick.transform.localPosition = trfUFO.localPosition + startOffset;
-
-                Vector3 endOffset = new Vector3(
-                    Module.EasyRandom(-0.5f, 0.5f),
-                    Module.EasyRandom(-8f, -12f),
-                    Module.EasyRandom(-0.1f, 0.25f)
-                );
-                
-
-                dropSeq.Join(
-                    stick.transform.DOLocalMove(trfUFO.localPosition + endOffset, 0.2f)
-                        .SetEase(Ease.InQuad)
-                        .OnComplete(() => {
-                            stick.gameObject.SetActive(false);
-                        })
-                );
-
-                dropSeq.Join(
-                    stick.transform.DOScale(Vector3.one, 0.1f).SetEase(Ease.OutSine)
-                );
+                hasUndropped = true;
+                break;
             }
-
-            yield return dropSeq.WaitForCompletion();
-            yield return new WaitForSeconds(0.1f);
-
-            index += batchCount;
         }
 
-        trfUFO.DOScale(Vector3.zero, 0.25f).SetEase(Ease.InBack).OnComplete(() =>
+        if (hasUndropped)
         {
-            trfUFO.gameObject.SetActive(false);
+            StartCoroutine(DropBatchRoutine());
+        }
+        yield return new WaitForSeconds(1f);
+        trfUFO.DOScale(Vector3.zero, 0.3f).SetEase(Ease.InQuint).OnComplete(() =>
+        {
             isDropping = false;
             isPush = true;
-
             if (listStickMan.Count >= GetSlot())
             {
                 OnHide();
@@ -233,6 +245,7 @@ public class DoorOutControl : MonoBehaviour
                 });
             }
         });
+
     }
 
 
@@ -284,11 +297,10 @@ public class DoorOutControl : MonoBehaviour
         if (stick.GetColor() != door.GetColor()) return;
         if (listStickMan.Count > GetSlot()) return;
 
-        if (!listStickMan.Contains(stick)){
+        if (!listStickMan.Contains(stick))
+        {
             AddStickman(stick);
         }
- 
-  
 
         stick.transform.SetParent(door.transform);
 
@@ -296,26 +308,26 @@ public class DoorOutControl : MonoBehaviour
 
         Vector3 randomOffset = new Vector3(
             Random.Range(-0.5f, 0.5f),
-            0,  
-            Random.Range(-0.5f, 0.5f) 
+            0,
+            Random.Range(-0.5f, 0.5f)
         );
-        Vector3 dir = (stick.transform.localPosition - Vector3.zero).normalized; 
+
+        Vector3 dir = (stick.transform.localPosition - Vector3.zero).normalized;
         Vector3 start = Vector3.zero + dir * 2.1f + randomOffset;
 
         Vector3 midOffset = new Vector3(
-    Random.Range(-0.5f, 0.5f),
-    Random.Range(3f, 4f),  
-    Random.Range(-0.5f, 0.5f)
-);
+            Random.Range(-0.5f, 0.5f),
+            15,
+            Random.Range(-0.5f, 0.5f)
+        );
 
         Vector3 mid = (start + Vector3.zero) / 2f + midOffset;
 
-        Vector3 endOffset = new Vector3(Random.Range(-0.5f, 0.5f), -7, Random.Range(-0.5f, 0.5f));
+        Vector3 endOffset = new Vector3(0, -7, Random.Range(0, 0.5f));
         Vector3 end = Vector3.zero + endOffset;
 
-        Vector3[] curvePath = new Vector3[] { start, mid, end };
-
-        sq.Append(stick.transform.DOLocalMove(start, 0.25f).SetEase(Ease.InOutSine)
+        // --- bước 1: chạy vào vị trí bắt đầu ---
+        sq.Append(stick.transform.DOLocalMove(start, 0.3f).SetEase(Ease.InOutSine)
             .OnUpdate(() =>
             {
                 Vector3 lookDir = door.transform.position - stick.transform.position;
@@ -333,22 +345,30 @@ public class DoorOutControl : MonoBehaviour
         );
 
         stick.anim.SetTrigger("Jump");
-       
 
-        sq.Append(stick.transform.DOLocalPath(curvePath, 0.6f, PathType.CatmullRom)
+        // --- bước 2: bay theo Lerp (thay cho DOLocalPath) ---
+        float duration = 1f;
+        float t = 0f;
+        sq.Append(
+            DOTween.To(() => t, x => {
+                t = x;
+                // Lerp 3 điểm tạo đường cong mềm (parabolic)
+                Vector3 a = Vector3.Lerp(start, mid, t);
+                Vector3 b = Vector3.Lerp(mid, end, t);
+                stick.transform.localPosition = Vector3.Lerp(a, b, t);
+            }, 1f, duration)
             .SetEase(Ease.OutQuad)
-            .SetOptions(false, AxisConstraint.None, AxisConstraint.None)
         );
 
-
+        // --- hoàn tất ---
         sq.OnComplete(() =>
         {
             isPush = true;
-            stick.transform.DOScale(Vector3.zero, 0.25f).SetEase(Ease.OutCubic);
+            stick.gameObject.SetActive(false);
+
             if (listStickMan.Count >= GetSlot())
             {
                 OnHide();
-               
 
                 if (LevelControl.Instance.CheckWin())
                     LevelControl.Instance.OnWin();
@@ -357,6 +377,7 @@ public class DoorOutControl : MonoBehaviour
             }
         });
     }
+
 
 
 

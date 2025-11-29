@@ -228,16 +228,16 @@ MonoBehaviour:
       cellType: 0
     - i: 3
       j: 9
-      cellType: 0
-    - i: 3
-      j: 10
       cellType: 1
     - i: 3
+      j: 10
+      cellType: 1
+    - i: 3
       j: 11
       cellType: 1
     - i: 3
       j: 12
-      cellType: 0
+      cellType: 1
     - i: 3
       j: 13
       cellType: 0
@@ -714,7 +714,7 @@ MonoBehaviour:
       cellType: 0
     - i: 11
       j: 11
-      cellType: 0
+      cellType: 3
     - i: 11
       j: 12
       cellType: 0
@@ -756,7 +756,7 @@ MonoBehaviour:
       cellType: 0
     - i: 12
       j: 5
-      cellType: 0
+      cellType: 3
     - i: 12
       j: 6
       cellType: 0
@@ -1071,7 +1071,7 @@ MonoBehaviour:
       cellType: 0
     - i: 17
       j: 10
-      cellType: 0
+      cellType: 3
     - i: 17
       j: 11
       cellType: 0
@@ -1095,7 +1095,7 @@ MonoBehaviour:
       cellType: 0
     - i: 17
       j: 18
-      cellType: 0
+      cellType: 3
     - i: 17
       j: 19
       cellType: 0
@@ -1466,7 +1466,6 @@ MonoBehaviour:
       posY: 1
       posZ: 20.5
       colorType: 4
-      doorType: 1
       slotType: 0
     - i: 0
       j: 1
@@ -1474,7 +1473,6 @@ MonoBehaviour:
       posY: 1
       posZ: 20.5
       colorType: 0
-      doorType: 1
       slotType: 0
     - i: 1
       j: 0
@@ -1482,7 +1480,6 @@ MonoBehaviour:
       posY: 1
       posZ: 24.5
       colorType: 3
-      doorType: 1
       slotType: 1
     - i: 1
       j: 1
@@ -1490,15 +1487,13 @@ MonoBehaviour:
       posY: 1
       posZ: 24.5
       colorType: 5
-      doorType: 1
-      slotType: 0
+      slotType: 1
     - i: 2
       j: 0
       posX: 2
       posY: 1
       posZ: 28.5
       colorType: 2
-      doorType: 1
       slotType: 0
     - i: 2
       j: 1
@@ -1506,7 +1501,6 @@ MonoBehaviour:
       posY: 1
       posZ: 28.5
       colorType: 7
-      doorType: 1
       slotType: 0
     - i: 3
       j: 0
@@ -1514,7 +1508,6 @@ MonoBehaviour:
       posY: 1
       posZ: 32.5
       colorType: 4
-      doorType: 1
       slotType: 0
     - i: 3
       j: 1
@@ -1522,7 +1515,6 @@ MonoBehaviour:
       posY: 1
       posZ: 32.5
       colorType: 6
-      doorType: 1
       slotType: 1
     - i: 4
       j: 0
@@ -1530,15 +1522,13 @@ MonoBehaviour:
       posY: 1
       posZ: 36.5
       colorType: 7
-      doorType: 1
       slotType: 0
     - i: 4
       j: 1
       posX: -2
       posY: 1
       posZ: 36.5
-      colorType: 5
-      doorType: 1
+      colorType: 3
       slotType: 0
     - i: 5
       j: 0
@@ -1546,15 +1536,6 @@ MonoBehaviour:
       posY: 1
       posZ: 40.5
       colorType: 0
-      doorType: 1
-      slotType: 0
-    - i: 5
-      j: 1
-      posX: -2
-      posY: 1
-      posZ: 40.5
-      colorType: 3
-      doorType: 1
       slotType: 0
     listDoorIn:
     - posX: -8
@@ -1563,956 +1544,2331 @@ MonoBehaviour:
       colorType: 2
       doorType: 0
       slotType: 1
+      key:
+        keyColor: 0
+        keyID: 0
+      lockKey:
+        ID: 0
     - posX: 1
       posY: 0
       posZ: 10
       colorType: 3
       doorType: 0
       slotType: 1
+      key:
+        keyColor: 0
+        keyID: 0
+      lockKey:
+        ID: 0
     - posX: -8
       posY: 0
       posZ: -10
       colorType: 6
       doorType: 0
       slotType: 1
+      key:
+        keyColor: 0
+        keyID: 0
+      lockKey:
+        ID: 0
     - posX: 8
       posY: 0
       posZ: -10
       colorType: 5
       doorType: 0
       slotType: 1
+      key:
+        keyColor: 0
+        keyID: 0
+      lockKey:
+        ID: 0
     - posX: -8
       posY: 0
       posZ: -2
       colorType: 7
       doorType: 0
       slotType: 1
+      key:
+        keyColor: 0
+        keyID: 0
+      lockKey:
+        ID: 0
     - posX: 8
       posY: 0
       posZ: -2
       colorType: 0
       doorType: 0
-      slotType: 1
+      slotType: 0
+      key:
+        keyColor: 0
+        keyID: 0
+      lockKey:
+        ID: 0
     - posX: 8
       posY: 0
       posZ: 2
       colorType: 4
       doorType: 0
       slotType: 1
+      key:
+        keyColor: 0
+        keyID: 0
+      lockKey:
+        ID: 0
     listStickMan:
     - posX: -6.5
       posY: 0
       posZ: 8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -7.5
       posY: 0
       posZ: 8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -8.5
       posY: 0
       posZ: 8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -9.5
       posY: 0
       posZ: 8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -6.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -7.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -8.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -9.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -6.5
       posY: 0
       posZ: 10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -7.5
       posY: 0
       posZ: 10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -8.5
       posY: 0
       posZ: 10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -9.5
       posY: 0
       posZ: 10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -6.5
       posY: 0
       posZ: 11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -7.5
       posY: 0
       posZ: 11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -8.5
       posY: 0
       posZ: 11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -9.5
       posY: 0
       posZ: 11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -5.5
       posY: 0
       posZ: 8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -5.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -5.5
       posY: 0
       posZ: 10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -5.5
       posY: 0
       posZ: 11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -5.5
       posY: 0
       posZ: 4.5
-      colorType: 5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -5.5
       posY: 0
       posZ: 5.5
-      colorType: 5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -5.5
       posY: 0
       posZ: 6.5
-      colorType: 5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -5.5
       posY: 0
       posZ: 7.5
-      colorType: 5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -5.5
       posY: 0
       posZ: 3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -6.5
       posY: 0
       posZ: 3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -7.5
       posY: 0
       posZ: 3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -8.5
       posY: 0
       posZ: 3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -9.5
       posY: 0
       posZ: 3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 7.5
       posY: 0
       posZ: 11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 6.5
       posY: 0
       posZ: 11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: 8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: 10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: 11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: 4.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: 5.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: 6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: 3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: 3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: 4.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: 5.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: 6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: 8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: 10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: 11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: 2.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: 2.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: -11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: -10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: -9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: -8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -5.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -6.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -7.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -8.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -9.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 5.5
       posY: 0
       posZ: -11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 5.5
       posY: 0
       posZ: -10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 5.5
       posY: 0
       posZ: -9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 5.5
       posY: 0
       posZ: -8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 9.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 8.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 7.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 6.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 5.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 4.5
       posY: 0
       posZ: -11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 3.5
       posY: 0
       posZ: -11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 2.5
       posY: 0
       posZ: -11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 1.5
       posY: 0
       posZ: -11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 0.5
       posY: 0
       posZ: -11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -0.5
       posY: 0
       posZ: -11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: -11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: -11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: -11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 9.5
       posY: 0
       posZ: 10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 8.5
       posY: 0
       posZ: 10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 7.5
       posY: 0
       posZ: 10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 6.5
       posY: 0
       posZ: 10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 5.5
       posY: 0
       posZ: 10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 5.5
       posY: 0
       posZ: 11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 9.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 8.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 7.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 6.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 5.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 4.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 3.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 0
-    - posX: 4.5
-      posY: 0
-      posZ: 10.5
-      colorType: 0
-    - posX: 3.5
-      posY: 0
-      posZ: 10.5
-      colorType: 0
-    - posX: 4.5
-      posY: 0
-      posZ: 11.5
-      colorType: 0
-    - posX: 3.5
-      posY: 0
-      posZ: 11.5
-      colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -5.5
       posY: 0
       posZ: 2.5
-      colorType: 0
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -6.5
       posY: 0
       posZ: 2.5
-      colorType: 0
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -7.5
       posY: 0
       posZ: 2.5
-      colorType: 0
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -8.5
       posY: 0
       posZ: 2.5
-      colorType: 0
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -9.5
       posY: 0
       posZ: 2.5
-      colorType: 0
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -5.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -6.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -7.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -8.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -9.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 1.5
       posY: 0
       posZ: -10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 0.5
       posY: 0
       posZ: -10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -0.5
       posY: 0
       posZ: -10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: -10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: -10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: -10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: -9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: -8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 7
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 4.5
       posY: 0
       posZ: -10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 3.5
       posY: 0
       posZ: -10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 2.5
       posY: 0
       posZ: -10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 4.5
       posY: 0
       posZ: -9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 4.5
       posY: 0
       posZ: -8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 4.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 9.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 8.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 7.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 6.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 5.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 4.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 1.5
       posY: 0
       posZ: -9.5
-      colorType: 3
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 0.5
       posY: 0
       posZ: -9.5
-      colorType: 3
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 5
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -0.5
       posY: 0
       posZ: -9.5
-      colorType: 3
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 5
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: -9.5
-      colorType: 3
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 5
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: -9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 2.5
       posY: 0
       posZ: -9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 1
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 3.5
       posY: 0
       posZ: -9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 3.5
       posY: 0
       posZ: -8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 2.5
       posY: 0
       posZ: -8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 1.5
       posY: 0
       posZ: -8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 0.5
       posY: 0
       posZ: -8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -0.5
       posY: 0
       posZ: -8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: -8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: -8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 8.5
       posY: 0
       posZ: 8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 5
-    - posX: 7.5
-      posY: 0
-      posZ: 8.5
-      colorType: 5
-    - posX: 6.5
-      posY: 0
-      posZ: 8.5
-      colorType: 5
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 5.5
       posY: 0
       posZ: 8.5
-      colorType: 5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 4.5
       posY: 0
       posZ: 8.5
-      colorType: 5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 3.5
       posY: 0
       posZ: 8.5
-      colorType: 5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 3.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 2.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 1.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 0.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -0.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: -6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 3.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 2.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 1.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 0.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -0.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: -7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -8.5
       posY: 0
       posZ: -5.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -9.5
       posY: 0
       posZ: -5.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 6
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 9.5
       posY: 0
       posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 8.5
       posY: 0
       posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
-    - posX: 7.5
-      posY: 0
-      posZ: 7.5
-      colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 6.5
       posY: 0
       posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
-    - posX: 5.5
-      posY: 0
-      posZ: 7.5
-      colorType: 3
-    - posX: 4.5
-      posY: 0
-      posZ: 7.5
-      colorType: 3
-    - posX: 3.5
-      posY: 0
-      posZ: 7.5
-      colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 9.5
       posY: 0
       posZ: 8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: -5.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: -5.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -5.5
       posY: 0
       posZ: -5.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -6.5
       posY: 0
       posZ: -5.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -7.5
       posY: 0
       posZ: -5.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -7.5
       posY: 0
       posZ: -4.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -8.5
       posY: 0
       posZ: -4.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -9.5
       posY: 0
       posZ: -4.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -3.5
       posY: 0
       posZ: 1.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -4.5
       posY: 0
       posZ: 1.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -5.5
       posY: 0
       posZ: 1.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -6.5
       posY: 0
       posZ: 1.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -7.5
       posY: 0
       posZ: 1.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -8.5
       posY: 0
       posZ: 1.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -9.5
       posY: 0
       posZ: 1.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: 8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: 10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: 11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: 1.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: 2.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: 3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: 4.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: 5.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: 6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: 8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: 9.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: 10.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: 11.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
-    - posX: 4.5
-      posY: 0
-      posZ: -3.5
-      colorType: 2
-    - posX: 3.5
-      posY: 0
-      posZ: -3.5
-      colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 2.5
       posY: 0
       posZ: -3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 1.5
       posY: 0
       posZ: -3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 0.5
       posY: 0
       posZ: -3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -0.5
       posY: 0
       posZ: -3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: -3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: -3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
-    - posX: 4.5
-      posY: 0
-      posZ: -2.5
-      colorType: 2
-    - posX: 3.5
-      posY: 0
-      posZ: -2.5
-      colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 2.5
       posY: 0
       posZ: -2.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 1.5
       posY: 0
       posZ: -2.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 0.5
       posY: 0
       posZ: -2.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -0.5
       posY: 0
       posZ: -2.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: -2.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -2.5
       posY: 0
       posZ: -2.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: 3.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: 4.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: 5.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -1.5
       posY: 0
       posZ: 6.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 4
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 0.5
       posY: 0
       posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 2.5
       posY: 0
       posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: -0.5
       posY: 0
       posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
     - posX: 1.5
       posY: 0
       posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
       colorType: 2
-    listWall: []
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
+    - posX: 6.5
+      posY: 0
+      posZ: 8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
+    - posX: 7.5
+      posY: 0
+      posZ: 8.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
+    - posX: 7.5
+      posY: 0
+      posZ: 4.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
+    - posX: 6.5
+      posY: 0
+      posZ: 4.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
+    - posX: 7.5
+      posY: 0
+      posZ: 5.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
+    - posX: 6.5
+      posY: 0
+      posZ: 5.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 3
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
+    - posX: 7.5
+      posY: 0
+      posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
+    - posX: 3.5
+      posY: 0
+      posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
+    - posX: 5.5
+      posY: 0
+      posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
+    - posX: 4.5
+      posY: 0
+      posZ: 7.5
+      rotX: 0
+      rotY: 0
+      rotZ: 0
+      colorType: 0
+      stickmanType: 0
+      isTurnned: 0
+      slotFrozen: 0
+    listWall:
+    - posX: 1.5
+      posY: 0
+      posZ: 0.5
+    - posX: 0.5
+      posY: 0
+      posZ: -5.5
+    - posX: 8.5
+      posY: 0
+      posZ: -5.5
+    - posX: -4.5
+      posY: 0
+      posZ: -0.5
     listWait:
     - posX: 6
       posY: 0
@@ -2526,3 +3882,5 @@ MonoBehaviour:
       posY: 0
       posZ: 16
       slotType: 0
+    listTurnned: []
+    listFrozen: []

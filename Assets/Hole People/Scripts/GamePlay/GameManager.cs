@@ -20,17 +20,33 @@ public class GameManager : MonoBehaviour
     private void CallStart()
     {
         LoadingDataConfig();
+
         StartCoroutine(LoadThumb());
+
+
         PoolingGame.Instance.CallStart(() =>
         {
             LevelControl.Instance.CallStart(GameConfig.Data.CurrentLevel, () => { });
         });
-        Popup_Splash.Instance.CallStart(10, () =>
+
+
+
+        Popup_Splash.Instance.CallStart(5, () =>
         {
-            GameControl.Instance.CallStart();
-            UIMainMenu.Instance.OnHide();
-            UIControl.Instance.CallStart();
             HeartControl.Intance.CallStart();
+            GameControl.Instance.CallStart();
+            if (HeartControl.Intance.GetHeart() > 0)
+            {
+                UIMainMenu.Instance.OnHide();
+                UIControl.Instance.CallStart();
+            }
+            else
+            {
+                UIMainMenu.Instance.CallStart();
+                UIControl.Instance.OnHide();
+            }
+
+
             SoundManager.Instance.CallStart();
             StartCoroutine(CheckLoadingDone());
         });
@@ -132,6 +148,8 @@ public class GameManager : MonoBehaviour
 
     public List<Material> listColor;
     public List<Material> listColorHole;
+    public int Lose = 900;
+    public int Heart = 900;
     public int AddWait = 900;
     public int Suck = 1200;
     public int UFO = 1200;
@@ -155,17 +173,19 @@ public class GameManager : MonoBehaviour
 
     public Sprite LoadThumbnailIndex(int index)
     {
-        LevelUI data = levelUIData.Data.Find(x=>x.Level == index);
-        if(data != null)
+        LevelUI data = levelUIData.Data.Find(x => x.Level == index);
+        if (data != null)
         {
             if (data.Normal)
             {
-                
+
                 return null;
-            }else if (data.Hard)
+            }
+            else if (data.Hard)
             {
                 return sprHard;
-            }else if(data.VeryHard)
+            }
+            else if (data.VeryHard)
             {
                 return sprVeryHard;
             }

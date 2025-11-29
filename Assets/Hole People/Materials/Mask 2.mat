@@ -169,7 +169,7 @@ Material:
     - _UseMatCap: 0
     - _UseMatCapMask: 0
     - _UseMobileMode: 0
-    - _UseNormalMap: 0
+    - _UseNormalMap: 1
     - _UseOcclusion: 0
     - _UseOutline: 0
     - _UseReflections: 0
@@ -177,13 +177,14 @@ Material:
     - _UseRimLightMask: 1
     - _UseShadowTexture: 0
     - _UseSpecular: 0
-    - _ZWrite: 1
+    - _ZWrite: 0
     m_Colors:
     - _AmbientColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
     - _BaseColor: {r: 0, g: 0.085627764, b: 0.16981131, a: 1}
     - _CenterColor: {r: 0, g: 0, b: 0, a: 1}
     - _Color: {r: 0.08383759, g: 0.2074253, b: 0.5924529, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _GlowColor: {r: 0.3, g: 0.5, b: 1, a: 1}
     - _HColor: {r: 0.3207547, g: 0.3207547, b: 0.3207547, a: 1}
     - _HighlightColor: {r: 0, g: 0, b: 0, a: 1}
     - _LightDirection: {r: 0, g: 0, b: 0, a: 0}
@@ -195,5 +196,4 @@ Material:
     - _SColor: {r: 0, g: 0, b: 0, a: 1}
     - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0, g: 0.06328553, b: 0.554717, a: 1}
-    - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

@@ -79,6 +79,8 @@ Shader "Toony Colors Pro 2/Hybrid Shader 2 (Outline)" {
 		[HideInInspector] _SrcBlend ("blending source", Float) = 1
 		[HideInInspector] _DstBlend ("blending destination", Float) = 0
 		[HideInInspector] _UseMobileMode ("Mobile mode", Float) = 0
+		material.SetFloat("_UseMobileMode", 1f);
+
 	}
 	//DummyShaderTextExporter
 	SubShader{

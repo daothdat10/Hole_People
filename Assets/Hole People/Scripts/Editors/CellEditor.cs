@@ -14,6 +14,11 @@ public class CellEditor : MonoBehaviour
     {
         levelDesign.SpawnStickMan(transform.localPosition, colorType);
     }
+    [Button]
+    public void SpawnTurnned()
+    {
+        levelDesign.SpawnTurnned(transform.localPosition-Vector3.right*0.5f-Vector3.forward*0.5f);
+    }
 
     [Button]
     public void SpawnDoorIn()
@@ -21,7 +26,11 @@ public class CellEditor : MonoBehaviour
         levelDesign.SpawnDoorIn(transform.localPosition, colorType);
     }
 
-    
+    [Button]
+    public void SpawnWall()
+    {
+        levelDesign.SpawnWall(transform.localPosition);
+    }
 
     [Button]
     public void SpawnWait()

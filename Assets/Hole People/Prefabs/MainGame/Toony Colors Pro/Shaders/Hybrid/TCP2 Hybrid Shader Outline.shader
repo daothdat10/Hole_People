@@ -211,12 +211,15 @@ Shader "Toony Colors Pro 2/Hybrid Shader Outline"
 	SubShader
 	{
 		Tags
-		{
-			"RenderPipeline" = "UniversalPipeline"
-			"IgnoreProjector" = "True"
-			"RenderType" = "Opaque"
-			"Queue" = "Geometry"
-		}
+{
+    "RenderPipeline" = "UniversalPipeline"
+    "IgnoreProjector" = "True"
+    "RenderType" = "Transparent"
+    "Queue" = "Transparent"
+}
+Blend SrcAlpha OneMinusSrcAlpha
+ZWrite Off
+
 
 		Blend [_SrcBlend] [_DstBlend]
 		ZWrite [_ZWrite]

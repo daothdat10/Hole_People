@@ -48,3 +48,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acf2743a21d2f1541926ae3cd3823811, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  btnPlay: {fileID: 0}
+  btnShop: {fileID: 0}
+  btnHome: {fileID: 0}
+  btnSetting: {fileID: 0}
+  btnSoundSetting: {fileID: 0}
+  btnSoundVib: {fileID: 0}
+  rectContent: {fileID: 0}
+  levelManager: []
+  levelUIData: {fileID: 11400000, guid: 0108636b3cda0994db10b7117ca45e09, type: 2}
+  numHeart: {fileID: 0}
+  timeHeart: {fileID: 0}
+  txtCoin: {fileID: 0}
+  anim: {fileID: 0}
+  stickman: {fileID: 0}
+  iconHome: {fileID: 0}
+  bgIconHome: {fileID: 0}
+  iconSetting: {fileID: 0}
+  bgIconSetting: {fileID: 0}
+  iconShop: {fileID: 0}
+  bgIconShop: {fileID: 0}
+  imgSoundSetting: {fileID: 0}
+  iconSoundSetting: {fileID: 0}
+  imgVibSetting: {fileID: 0}
+  iconVibSetting: {fileID: 0}
+  levelUI: {fileID: 0}
+  UISetting: {fileID: 0}

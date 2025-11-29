@@ -108,7 +108,7 @@ Material:
     - _FresnelMax: 1.5
     - _FresnelMin: 0
     - _GlossMapScale: 1
-    - _Glossiness: 0.02
+    - _Glossiness: 1
     - _GlossyReflections: 1
     - _HighlightIntensity: 0
     - _HighlightSize: 0.3
@@ -117,14 +117,14 @@ Material:
     - _IndirectIntensityOutline: 0
     - _MatCapMaskChannel: 0
     - _MatCapType: 0
-    - _Metallic: 0
+    - _Metallic: 0.06
     - _Mode: 0
-    - _NormalsSource: 0
+    - _NormalsSource: 0.5
     - _NormalsUVType: 0
     - _OcclusionChannel: 0
     - _OcclusionStrength: 1
     - _OutlineLightingType: 0
-    - _OutlineLightingTypeURP: 0
+    - _OutlineLightingTypeURP: 1
     - _OutlineMinWidth: 1
     - _OutlinePixelSizeType: 0
     - _OutlineTextureLOD: 5
@@ -147,12 +147,12 @@ Material:
     - _RimMin: 0.3
     - _RimPower: 0.5
     - _RimWidth: 1
-    - _ShadowIntensity: 1
+    - _ShadowIntensity: 0.5
     - _ShadowSize: 0.4
     - _ShadowSoftness: 0.15
     - _Shininess: 1
     - _SingleIndirectColor: 0
-    - _SmoothnessTextureChannel: 0
+    - _SmoothnessTextureChannel: 1
     - _SpecularHighlights: 1
     - _SpecularIntensity: 0.48
     - _SpecularMapType: 0
@@ -163,11 +163,11 @@ Material:
     - _SpecularType: 0
     - _SrcBlend: 1
     - _UVSec: 0
-    - _UseAlphaTest: 0
+    - _UseAlphaTest: 1
     - _UseEmission: 0
     - _UseFresnelReflections: 1
     - _UseMatCap: 0
-    - _UseMatCapMask: 0
+    - _UseMatCapMask: 1
     - _UseMobileMode: 0
     - _UseNormalMap: 0
     - _UseOcclusion: 0
@@ -176,13 +176,16 @@ Material:
     - _UseRim: 0
     - _UseRimLightMask: 1
     - _UseShadowTexture: 0
-    - _UseSpecular: 0
+    - _UseSpecular: 1
     - _ZWrite: 1
     m_Colors:
     - _AmbientColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
     - _BaseColor: {r: 0, g: 0.21024248, b: 0.3679245, a: 1}
     - _CenterColor: {r: 0, g: 0, b: 0, a: 1}
-    - _Color: {r: 0.16991809, g: 0.3324976, b: 0.4188679, a: 1}
+    - _Color: {r: 0.292168, g: 0.45951295, b: 0.5471698, a: 1}
+    - _Color1: {r: 0.2, g: 0.5, b: 1, a: 1}
+    - _Color2: {r: 1, g: 0.3, b: 0.5, a: 1}
+    - _Color3: {r: 0.3, g: 1, b: 0.5, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _HColor: {r: 0.3207547, g: 0.3207547, b: 0.3207547, a: 1}
     - _HighlightColor: {r: 0, g: 0, b: 0, a: 1}

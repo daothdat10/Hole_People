@@ -1,1 +1,1 @@
-{"Coin":350,"RemoveAds":false,"CurrentLevel":4,"WaitCount":1,"SuckCount":1,"UFOCount":0,"Heart":5,"LastHeartTime":"10/28/2025 11:30:30 PM","TimeLoading":4.0,"VolumeMusic":true,"VolumeSound":true,"VolumeVibration":true}
+{"Coin":10,"RemoveAds":false,"CurrentLevel":2,"WaitCount":1,"SuckCount":1,"UFOCount":1,"Heart":5,"LastHeartTime":null,"TimeLoading":4.0,"VolumeMusic":true,"VolumeSound":true,"VolumeVibration":true}

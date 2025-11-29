@@ -29,7 +29,7 @@ public class Popup_LoadScene : MonoBehaviour
         StartCoroutine(Loading());
     }
     WaitUntil wait;
-    WaitForSeconds waitTime = new WaitForSeconds(1.5f);
+    WaitForSeconds waitTime = new WaitForSeconds(0.5f);
     private IEnumerator Loading()
     {
         canvas.alpha = 0;

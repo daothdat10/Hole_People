@@ -17,6 +17,7 @@ public class CameraFit : MonoBehaviour
 
     private void Start()
     {
+
         if (Application.isPlaying)
         {
             SetUpCamera();
@@ -39,48 +40,39 @@ public class CameraFit : MonoBehaviour
     }
 
 
-    public void CamFit(float width,float height)
+    public void Init(float _width, float _height)
     {
-        if (cam == null) return;
-
-        // Tính tỉ lệ màn hình hiện tại
-        float aspect = cam.aspect;
-        float desiredAspect = width / height;
-
-        if (aspect >= desiredAspect)
+       
+        _width += 1;
+        if (_width < 6.4f)
         {
-            // Màn hình rộng hơn — giữ chiều cao
-            cam.orthographicSize = height / 2f;
+            _width = 6.4f;
+        }
+        float aspect = (float)Screen.width / (Screen.height);
+        _width = _width / (2f * aspect);
+        _width += 0.3f;
+        if (_width < _height)
+        {
+            _height = (_height / 2) + 3.75f;
+            if (_height < _width)
+            {
+                cam.orthographicSize = _width;
+            }
+            else
+            {
+                cam.orthographicSize = _height+3f;
+            }
+
         }
         else
         {
-            // Màn hình hẹp hơn — giữ chiều rộng
-            cam.orthographicSize = width / (2f * aspect);
-        }
-    }
 
-    public void CameraFits(List<Transform> targets, float padding = 1.2f)
-    {
-        if (targets == null || targets.Count == 0) return;
-        if (cam == null) cam = GetComponent<Camera>();
-
-        // --- Tính bounds bao quanh tất cả object ---
-        Bounds bounds = new Bounds(targets[0].position, Vector3.zero);
-        foreach (var t in targets)
-        {
-            bounds.Encapsulate(t.position);
+            cam.orthographicSize = _width;
         }
 
-        // --- Tính toán kích thước cần thiết ---
-        float aspect = cam.aspect;
-        float halfHeight = bounds.extents.y;
-        float halfWidth = bounds.extents.x / aspect;
-
-        float neededSize = Mathf.Max(halfHeight, halfWidth) * padding;
-
-        // --- Giới hạn min/max ---
-        cam.orthographicSize = Mathf.Max(neededSize, 13f);
     }
 
+
+    
 
 }

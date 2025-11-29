@@ -21,7 +21,7 @@ public class DoorOutEditor : MonoBehaviour
     {
         mat.material = listColor[(int)colorType];
         this.colorType = colorType;
-        doorType = DoorType.OutGrid;
+       
     }
 
 }

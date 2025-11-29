@@ -1,6 +1,7 @@
 ﻿using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 public class PoolingGame : Singleton<PoolingGame>
@@ -20,6 +21,19 @@ public class PoolingGame : Singleton<PoolingGame>
     [SerializeField] private WaitControl preWait;
     [SerializeField] private List<WaitControl> listWait;
 
+
+    [SerializeField] private Transform preWall;
+    [SerializeField] private List<Transform> listWall;
+
+    [SerializeField] private TurnnedControl preTurnned;
+    [SerializeField] private List<TurnnedControl> listTurnned;
+
+    
+    [SerializeField] private FrozenFeature preFrozen;
+    [SerializeField] private List<FrozenFeature> listFrozen;
+
+    [SerializeField] private Transform preCellShadow;
+    [SerializeField] private List<Transform> listCellShadow;
 
     public void CallStart(System.Action eventDone)
     {
@@ -63,6 +77,35 @@ public class PoolingGame : Singleton<PoolingGame>
             listWait.Add(wait);
             yield return null;
         }
+        for (int i = 0; i < 3; i++)
+        {
+            Transform wall = Instantiate(preWall, Vector3.zero, Quaternion.identity, transform);
+            wall.gameObject.SetActive(false);
+            listWall.Add(wall);
+            yield return null;
+        }
+        for (int i = 0; i < 3; i++)
+        {
+            TurnnedControl turnned = Instantiate(preTurnned, Vector3.zero, Quaternion.identity, transform);
+            turnned.gameObject.SetActive(false);
+            listTurnned.Add(turnned);
+            yield return null;
+        }
+        for (int i = 0; i < 3; i++)
+        {
+            FrozenFeature frozen = Instantiate(preFrozen, Vector3.zero, Quaternion.identity, transform);
+            frozen.gameObject.SetActive(false);
+            listFrozen.Add(frozen);
+            yield return null;
+        }
+        for(int i = 0;i < 3; i++)
+        {
+            Transform go = Instantiate(preCellShadow, Vector3.zero, Quaternion.identity, transform);
+            go.gameObject.SetActive(false);
+            listCellShadow.Add(go);
+            yield return null;
+        }
+
         yield return null;
         eventDone?.Invoke();
         GameManager.Instance.DonePooing = true;
@@ -148,17 +191,66 @@ public class PoolingGame : Singleton<PoolingGame>
         listWait.Add(go);
         return go;
     }
+    public TurnnedControl SpawnTurnned(Transform parent)
+    {
+        for(int i = 0; i < listTurnned.Count; i++)
+        {
+            if (!listTurnned[i].gameObject.activeInHierarchy)
+            {
+                listTurnned[i].gameObject.SetActive(true);
+                listTurnned[i].transform.parent = parent;
+                return listTurnned[i];
+            }
+        }
+        TurnnedControl go = Instantiate(preTurnned,Vector3.zero, Quaternion.identity, parent);
+        go.gameObject.SetActive(true);
+        listTurnned.Add(go);
+        return go;
+    }
+    public GameObject SpawnWall(Transform parent)
+    {
+        for(int i = 0; i < listWall.Count; i++)
+        {
+            if (!listWall[i].gameObject.activeInHierarchy)
+            {
+                listWall[i].gameObject.SetActive(true);
+                listWall[i].transform.parent = parent;
+                return listWall[i].gameObject;
+            }
+        }
+        Transform go = Instantiate(preWall,Vector3.zero, Quaternion.identity, parent);
+        go.gameObject.SetActive(true);
+        listWall.Add(go);
+        return go.gameObject;
+    }
+    public FrozenFeature SpawnFrozen(Transform parent)
+    {
+        for(int i = 0; i < listFrozen.Count; i++)
+        {
+            if (!listFrozen[i].gameObject.activeInHierarchy)
+            {
+                listFrozen[i].gameObject.SetActive(true);
+                listFrozen[i].transform.parent = parent;
+                return listFrozen[i];
+            }
+        }
+        FrozenFeature go = Instantiate(preFrozen,Vector3.zero, Quaternion.identity, parent);
+        go.gameObject.SetActive(true);
+        listFrozen.Add(go);
+        return go;
+    }
 
     public void WaitBooster(Transform parent)
     {
         WaitControl go = Instantiate(preWait, Vector3.zero, Quaternion.identity, parent);
         go.transform.localScale = Vector3.zero;
-        go.slot = 16;
-
-        // ✅ Thêm vào list trước để index [0] là "go" mới nhất
+        go.slot = 32;
+        go.slotType = SlotType.Slot32;
+        go.slotTxtNum = 32;
+        go.txtNum.text = string.Concat(32);
+        
         LevelControl.Instance.listWait.Insert(0, go);
 
-        // Giờ [1] là wait cũ nhất, ta có thể lấy nó làm mốc
         if (LevelControl.Instance.listWait.Count > 1)
         {
             go.transform.localPosition = LevelControl.Instance.listWait[1].transform.localPosition + Vector3.right * 3;
@@ -177,6 +269,24 @@ public class PoolingGame : Singleton<PoolingGame>
             Vector3 target = new Vector3(pos.x - 3f, pos.y, pos.z);
             wait.transform.DOLocalMove(target, 0.3f).SetEase(Ease.OutQuad);
         }
+    }
+
+    public GameObject SpawnCellShadow(Transform parent)
+    {
+       
+        for(int i = 0; i < listCellShadow.Count; i++)
+        {
+            if (!listCellShadow[i].gameObject.activeInHierarchy)
+            {
+                listCellShadow[i].transform.SetParent(parent);
+                listCellShadow[i].gameObject.SetActive(true);
+                return listCellShadow[i].gameObject;
+            }
+        }
+        Transform go = Instantiate(preCellShadow, Vector3.zero, Quaternion.identity, parent);
+        go.gameObject.SetActive(true);
+        listCellShadow.Add(go);
+        return go.gameObject;
     }
 
 }

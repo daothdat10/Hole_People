@@ -62,6 +62,7 @@ public class PopUp_BuyBooster : Dialog
 
         OnChangeCoin();
         UIControl.Instance.ActionShowBooster(boosterType, true);
+     
         OnHide();
     }
 
@@ -71,14 +72,17 @@ public class PopUp_BuyBooster : Dialog
         if (boosterType == BoosterType.Wait)
         {
             GameConfig.Data.Coin -= GameManager.Instance.AddWait;
+            GameConfig.Data.WaitCount += 3;
         }
         if (boosterType == BoosterType.Suck)
         {
             GameConfig.Data.Coin -= GameManager.Instance.Suck;
+            GameConfig.Data.SuckCount += 3;
         }
         if (boosterType == BoosterType.UFO)
         {
             GameConfig.Data.Coin -= GameManager.Instance.UFO;
+            GameConfig.Data.UFOCount += 3;
         }
     }
 

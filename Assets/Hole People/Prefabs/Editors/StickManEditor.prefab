@@ -58,6 +58,10 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 84e1bf44fb622ec4bab91639745b0c98, type: 2}
   - {fileID: 2100000, guid: 5dd393997ac36064aabc54a8635eb330, type: 2}
   colorType: 0
+  stickManType: 0
+  frozen: {fileID: 0}
+  slotFrozen: 0
+  isTurnned: 0
 --- !u!1 &8289358211895901197
 GameObject:
   m_ObjectHideFlags: 0

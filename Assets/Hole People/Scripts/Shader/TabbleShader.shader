@@ -9,7 +9,8 @@ Shader "Custom/TabbleShader"
     }
     SubShader
     {
-        Tags { "RenderType"="Opaque" "Queue" = "Geomatry+2" }
+        Tags { "RenderType"="Opaque" "Queue" = "Geometry+2" }
+
         LOD 200
 
         CGPROGRAM

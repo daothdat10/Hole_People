@@ -10,28 +10,28 @@ public class WaitControl : MonoBehaviour
 {
     [SerializeField] private List<Transform> point;
     public List<StickManControl> listStickMan = new List<StickManControl>();
-    private HashSet<int> usedPoints = new HashSet<int>();
+    
 
     [SerializeField] private Transform trfUFO;
     public SlotType slotType;
     public int slot;
 
-    private int slotTxtNum;
-    private bool isDropping = false;
-    [SerializeField] private TextMeshPro txtNum;
+    public int slotTxtNum;
+    public bool isDropping = false;
+    public TextMeshPro txtNum;
 
     // Trong WaitControl.cs
     public void CallStart(WaitData data)
     {
         listStickMan.Clear();
-        usedPoints.Clear(); // ✅ THÊM DÒNG NÀY
-        isDropping = false; // ✅ THÊM DÒNG NÀY
+        
+        isDropping = false; 
         slotType = data.slotType;
         slot = InitSlot();
         slotTxtNum = slot;
         txtNum.text = string.Concat(slot);
-        trfUFO.gameObject.SetActive(false); // ✅ THÊM DÒNG NÀY
-        trfUFO.localScale = Vector3.zero; // ✅ THÊM DÒNG NÀY
+        
+        trfUFO.localScale = Vector3.zero; 
     }
 
     public void UpdateNumtxt()
@@ -42,11 +42,17 @@ public class WaitControl : MonoBehaviour
 
     public void AddStickMan(StickManControl stickman)
     {
-        if (listStickMan.Count >= point.Count) return;
+        if (listStickMan.Count >= point.Count)
+        {
+           
+            return;
+        }
 
         listStickMan.Add(stickman);
         stickman.transform.SetParent(this.transform);
+
     }
+
 
     public void RemoveStickMan(StickManControl stickman)
     {
@@ -71,57 +77,72 @@ public class WaitControl : MonoBehaviour
     /// </summary>
     public void DropWait()
     {
+        Sequence sq = DOTween.Sequence();
+        sq.Append(trfUFO.DOScale(Vector3.one, 0.15f).SetEase(Ease.OutBack));
         if (!isDropping)
+        {
+           
             StartCoroutine(DropWaitInternal());
+        }
+
+           
+
+
+        sq.Append(trfUFO.DOScale(Vector3.zero, 0.25f).SetEase(Ease.InBack));
     }
 
     private IEnumerator DropWaitInternal()
     {
-        if (listStickMan.Count == 0)
-            yield break;
+       
 
         isDropping = true;
-        trfUFO.DOScale(Vector3.one, 0.15f).SetEase(Ease.OutBack);
-
+        StartCoroutine(IESoundDrop(listStickMan.Count));
         Sequence sq = DOTween.Sequence();
 
         for (int i = 0; i < listStickMan.Count; i++)
         {
             StickManControl stick = listStickMan[i];
-            if (stick == null) continue;
-
-            if (!stick.isWait )
+            if (stick.isWait)
             {
-                Vector3 startPos = trfUFO.localPosition - Vector3.up * 1f;
-                Vector3 endPos = point[Mathf.Min(i, point.Count - 1)].localPosition;
-
-                sq.AppendCallback(() =>
-                {
-                    slotTxtNum--;
-                    txtNum.text = string.Concat(slotTxtNum);
-                    stick.transform.SetParent(transform);
-                    stick.transform.localPosition = startPos;
-                    stick.transform.localScale = Vector3.one;
-                    stick.gameObject.SetActive(true);
-
-                    stick.transform.gameObject.SetActive(true);
-                    Sequence sqStick = DOTween.Sequence();
-                    sqStick.Append(stick.transform.DOLocalJump(endPos, 0.5f, 1, 0.25f)
-                        .SetEase(Ease.OutQuad)
-                        .OnComplete(() =>
-                        {
-                            stick.anim.SetTrigger("Idle");
-                            stick.transform.localRotation = Quaternion.Euler(0, 0, 0);
-                         
-                   
-                            
-                        }));
-                    sqStick.Join(stick.transform.DOLocalRotate(new Vector3(0, 130f, 0), 0));
-                    stick.isWait = true;
-                });
-
-                //sq.AppendInterval(0.05f);
+                continue;
             }
+
+            Vector3 startPos = trfUFO.localPosition - Vector3.up * 1f;
+            Vector3 endPos = point[Mathf.Min(i, point.Count - 1)].localPosition;
+
+            stick.isWait = true;
+
+            // dùng biến local tránh capture lỗi closure
+            StickManControl currentStick = stick;
+            Vector3 start = startPos;
+            Vector3 end = endPos;
+
+            sq.AppendCallback(() =>
+            {
+
+                slotTxtNum--;
+                txtNum.text = string.Concat(slotTxtNum);
+
+                currentStick.gameObject.SetActive(true);
+                currentStick.transform.localPosition = start;
+                currentStick.transform.localScale = Vector3.one;
+                currentStick.transform.gameObject.SetActive(true);
+
+                Sequence sqStick = DOTween.Sequence();
+
+                sqStick.Append(currentStick.transform.DOLocalJump(end, 0.5f, 1, 0.25f)
+                    .SetEase(Ease.OutQuad)
+                    .OnComplete(() =>
+                    {
+                        currentStick.On = false;
+                        currentStick.anim.SetTrigger("Idle");
+                        currentStick.transform.localRotation = Quaternion.Euler(0, 0, 0);
+                    }));
+
+                sqStick.Join(currentStick.transform.DOLocalRotate(new Vector3(0, 130f, 0), 0));
+            });
+
+            //sq.AppendInterval(0.02f);
         }
 
         bool done = false;
@@ -134,8 +155,39 @@ public class WaitControl : MonoBehaviour
 
         yield return new WaitForSeconds(0.1f);
         isDropping = false;
-        yield return new WaitForSeconds(0.35f);
-        trfUFO.DOScale(Vector3.zero, 0.25f).SetEase(Ease.InBack);
+
+
+        // Kiểm tra có stick mới chưa drop không
+        bool hasUndroppedStick = false;
+        foreach (var stick in listStickMan)
+        {
+            if (!stick.isWait)
+            {
+                hasUndroppedStick = true;
+                break;
+            }
+        }
+
+        if (hasUndroppedStick && !isDropping)
+        {         
+            StartCoroutine(DelayDropCheck());
+        }
+
+    }
+    private IEnumerator DelayDropCheck()
+{
+    yield return new WaitForSeconds(0.1f);
+    if (!isDropping)
+        DropWait();
+}
+
+    private IEnumerator IESoundDrop(int count)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            SoundManager.Instance.PlayFx(5);
+            yield return new WaitForSeconds(0.03f);
+        }
     }
 
     private void OnEnable()
@@ -167,8 +219,7 @@ public class WaitControl : MonoBehaviour
             if (sentCount >= available) break;
 
             var stick = listStickMan[i];
-            if (stick == null) continue;
-
+            
             if (stick.GetColor() == color)
             {
                 listStickMan.RemoveAt(i);
